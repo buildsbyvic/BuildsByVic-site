@@ -44,7 +44,9 @@ No `npm install`, no build pipeline. Every `.html` file is deployable as-is.
 ├── css/
 │   └── style.css           Entire design system — one file, no preprocessor
 ├── js/
-│   └── main.js             Mobile nav toggle, lightbox, reveal-on-load, etc.
+│   ├── main.js             Mobile nav toggle
+│   ├── i18n.js             English/Spanish toggle button and switching
+│   └── i18n-es.js          All Spanish translations
 └── assets/
     └── img/
         ├── favicon-*.png            Favicons (32 / 180 / 512)
@@ -111,8 +113,15 @@ Ticket numbers are auto-generated in the Sheet via an `ARRAYFORMULA` in `BBV-100
 ### Before You Book page
 `before-you-book.html` is a standalone trust/education page — questions worth asking *any* PC repair shop before hiring them, not just BuildsByVic. It's linked from the footer of every page and listed in `sitemap.xml`.
 
+### English / Spanish toggle
+Every page has a language button in the nav (added by `js/i18n.js`). The HTML stays in English. Clicking the button swaps the text to Spanish in place, without a reload, and the browser remembers the choice for the next page or visit. `buildsbyvic.com/?lang=es` opens any page in Spanish, which is handy for sharing.
+
+All Spanish copy (Cuban Spanish, "tú" form) lives in `js/i18n-es.js`. **When you change English text in an HTML file, update the matching line there too.** A changed sentence that has no match just stays in English. Paragraphs with links or italics inside them use `data-i18n="key"` and live under `blocks`. To list anything still untranslated on a page, open it in Spanish and run `BBVI18n.missing()` in the browser console.
+
+Form submissions include a `site_language` field, so Formspree emails show which language the customer used. Dropdown answers are still sent in English.
+
 ### Analytics & SEO
-- Google Analytics (`gtag.js`) tag is included in the `<head>` of every page.
+- Google Analytics (`gtag.js`) and Umami (`cloud.umami.is`) tags are included in the `<head>` of every page.
 - `sitemap.xml` and `robots.txt` are in the repo root and submitted to Google Search Console.
 - Every page carries Open Graph and Twitter Card meta tags plus a shared social preview image (`assets/img/og/og-default.jpg`).
 - `index.html` includes `LocalBusiness` JSON-LD structured data (service area, price range, contact info).

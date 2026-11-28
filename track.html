@@ -9,6 +9,8 @@
   gtag('js', new Date());
   gtag('config', 'G-13G6WN4VFG');
 </script>
+<!-- Umami analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ae293-5917-48ef-b0ee-330e7e3a5105"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Track Your Repair — BuildsByVic</title>
@@ -260,6 +262,8 @@
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="js/i18n-es.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 <script>
   // ⚠️ Paste your deployed Google Apps Script Web App URL here
@@ -281,7 +285,7 @@
     if (!ticket || !contact) return;
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Checking...';
+    BBVI18n.set(submitBtn, 'Checking...');
 
     try {
       const url = `${SCRIPT_URL}?ticket=${encodeURIComponent(ticket)}&contact=${encodeURIComponent(contact)}`;
@@ -289,20 +293,20 @@
       const data = await res.json();
 
       if (data.success) {
-        document.getElementById('result-status').textContent = data.status || 'Not yet updated';
-        document.getElementById('result-start').textContent = data.startDate || 'TBD';
-        document.getElementById('result-completion').textContent = data.estCompletion || 'TBD';
+        BBVI18n.set(document.getElementById('result-status'), data.status || 'Not yet updated');
+        BBVI18n.set(document.getElementById('result-start'), data.startDate || 'TBD');
+        BBVI18n.set(document.getElementById('result-completion'), data.estCompletion || 'TBD');
         resultBox.style.display = 'block';
       } else {
-        errorBox.textContent = data.error || 'No matching repair found. Double-check your ticket number and contact info.';
+        BBVI18n.set(errorBox, data.error || 'No matching repair found. Double-check your ticket number and contact info.');
         errorBox.style.display = 'block';
       }
     } catch (err) {
-      errorBox.textContent = 'Something went wrong checking your status. Please try again or contact us directly.';
+      BBVI18n.set(errorBox, 'Something went wrong checking your status. Please try again or contact us directly.');
       errorBox.style.display = 'block';
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Check Status';
+      BBVI18n.set(submitBtn, 'Check Status');
     }
   });
 </script>

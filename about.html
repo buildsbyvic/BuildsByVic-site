@@ -9,6 +9,8 @@
   gtag('js', new Date());
   gtag('config', 'G-13G6WN4VFG');
 </script>
+<!-- Umami analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ae293-5917-48ef-b0ee-330e7e3a5105"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — BuildsByVic</title>
@@ -76,13 +78,13 @@
         <div class="bio-reveal-box bio-right" id="bio-reveal-4"><img src="assets/img/bio/bio-4-upgrade.webp" alt="First self-built upgrade with RGB and AIO cooler"></div>
 
         <div class="reveal bio-bubble bio-text" style="font-size:1.08rem; color:var(--slate); display:grid; gap:22px;">
-          <p>I got my start in 2018, when <span class="bio-hov" data-target="2">my dad bought me my first real gaming PC</span> — a prebuilt with an i7-8700, an RTX 2070, and 16GB of RAM. I'd been gaming on a <span class="bio-hov" data-target="1">PS4</span> up to that point, so it was a serious upgrade, and I had no idea what was actually inside the case. Curiosity got the better of me, and I ended up taking the whole thing apart just to understand it — no real plan, just hours of trial and error until I had it back together and running.</p>
+          <p data-i18n="bio-1">I got my start in 2018, when <span class="bio-hov" data-target="2">my dad bought me my first real gaming PC</span> — a prebuilt with an i7-8700, an RTX 2070, and 16GB of RAM. I'd been gaming on a <span class="bio-hov" data-target="1">PS4</span> up to that point, so it was a serious upgrade, and I had no idea what was actually inside the case. Curiosity got the better of me, and I ended up taking the whole thing apart just to understand it — no real plan, just hours of trial and error until I had it back together and running.</p>
 
-          <p>That was the beginning. I started teaching myself everything I could about PC hardware, and found a lot of that early direction from Greg Salazar's "Fix or Flop" series on YouTube — it's a big part of what convinced me this was something I could actually get good at. My first real project was upgrading that same PC myself: <span class="bio-hov" data-target="4">new case, RGB memory, an AIO cooler, new fans</span>. I ran into plenty of problems I didn't know how to solve yet, but working through them taught me more than any tutorial could have.</p>
+          <p data-i18n="bio-2">That was the beginning. I started teaching myself everything I could about PC hardware, and found a lot of that early direction from Greg Salazar's "Fix or Flop" series on YouTube — it's a big part of what convinced me this was something I could actually get good at. My first real project was upgrading that same PC myself: <span class="bio-hov" data-target="4">new case, RGB memory, an AIO cooler, new fans</span>. I ran into plenty of problems I didn't know how to solve yet, but working through them taught me more than any tutorial could have.</p>
 
-          <p>From there I started building and upgrading PCs for classmates, which is really where I learned to work with other people's expectations and budgets, not just my own. That eventually turned into my first paid position at PCG, a local shop specializing in custom gaming builds, and later into a technician role at Geek Squad, where I built out my repair and diagnostic experience across a much wider range of hardware.</p>
+          <p data-i18n="bio-3">From there I started building and upgrading PCs for classmates, which is really where I learned to work with other people's expectations and budgets, not just my own. That eventually turned into my first paid position at PCG, a local shop specializing in custom gaming builds, and later into a technician role at Geek Squad, where I built out my repair and diagnostic experience across a much wider range of hardware.</p>
 
-          <p>BuildsByVic is what happens when <span class="bio-hov" data-target="6">I take all of that and do it on my own terms</span> — direct pricing, honest recommendations, and the same attention to detail whether it's a full custom build or a quick repair. I'm based in Tampa and take jobs across Lutz, Wesley Chapel, Carrollwood, and Clearwater. If your PC needs work, or you've been wanting to finally build the rig you've been planning, I'd like to help. I'm also fluent in Spanish, so if that's easier for you, just let me know.</p>
+          <p data-i18n="bio-4">BuildsByVic is what happens when <span class="bio-hov" data-target="6">I take all of that and do it on my own terms</span> — direct pricing, honest recommendations, and the same attention to detail whether it's a full custom build or a quick repair. I'm based in Tampa and take jobs across Lutz, Wesley Chapel, Carrollwood, and Clearwater. If your PC needs work, or you've been wanting to finally build the rig you've been planning, I'd like to help. I'm also fluent in Spanish, so if that's easier for you, just let me know.</p>
         </div>
       </div>
     </div>
@@ -129,7 +131,7 @@
           <div class="testimonial-slide">
             <div class="testimonial-card">
               <div class="stars mono" aria-label="5 out of 5 stars">★★★★★</div>
-              <p>"Finished quickly and efficiently, and let me take part in the build process — made it feel like <em>my</em> PC. High-quality parts only, no shortcuts. Had it a year and a half, no problems so far."</p>
+              <p data-i18n="review-jackson">"Finished quickly and efficiently, and let me take part in the build process — made it feel like <em>my</em> PC. High-quality parts only, no shortcuts. Had it a year and a half, no problems so far."</p>
               <div class="attribution">— Jackson B., Google review</div>
             </div>
           </div>
@@ -226,6 +228,8 @@
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="js/i18n-es.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 <script>
 (function(){
@@ -367,6 +371,7 @@
   function resync(){ render(trackIndex, false); }
   window.addEventListener('resize', resync);
   window.addEventListener('load', resync);
+  document.addEventListener('bbv:langchange', resync);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(resync);
   }
@@ -450,10 +455,18 @@
     setTimeout(positionBoxes, delay);
   });
 
-  document.querySelectorAll('.bio-hov').forEach(function(el){
-    var target = el.dataset.target;
-
-    el.addEventListener('mouseenter', function(){
+  // Listeners live on the wrapper because switching language replaces the
+  // highlighted phrases with new elements.
+  function phraseFrom(e){
+    var el = e.target.closest('.bio-hov');
+    if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return null;
+    return el;
+  }
+  if (bioWrap) {
+    bioWrap.addEventListener('mouseover', function(e){
+      var el = phraseFrom(e);
+      if (!el) return;
+      var target = el.dataset.target;
       if (openTimer) { clearTimeout(openTimer); openTimer = null; }
       if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
       if (activeTarget === null) {
@@ -463,15 +476,20 @@
       }
     });
 
-    el.addEventListener('mouseleave', function(){
+    bioWrap.addEventListener('mouseout', function(e){
+      if (!phraseFrom(e)) return;
       if (openTimer) { clearTimeout(openTimer); openTimer = null; }
       hideTimer = setTimeout(function(){ hideAllNow(); hideTimer = null; }, 0);
     });
 
-    el.addEventListener('click', function(){
-      openBioLightbox(target);
+    bioWrap.addEventListener('click', function(e){
+      var el = e.target.closest('.bio-hov');
+      if (el) openBioLightbox(el.dataset.target);
     });
-  });
+  }
+
+  // Spanish text runs a different length, so re-line-up the photos after a switch
+  document.addEventListener('bbv:langchange', positionBoxes);
 
   var backdrop = document.getElementById('bio-lightbox-backdrop');
   var card = document.getElementById('bio-lightbox-card');
@@ -514,7 +532,7 @@
     var data = images[target];
     if (!data) return;
     imgEl.src = data.src;
-    imgEl.alt = data.alt;
+    imgEl.alt = window.BBVI18n ? BBVI18n.t(data.alt) : data.alt;
     currentBioRatio = data.ratio || (3 / 4);
     positionLightbox();
     backdrop.classList.add('open');
