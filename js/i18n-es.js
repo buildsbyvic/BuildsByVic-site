@@ -167,11 +167,14 @@ window.BBV_ES = {
     "Free within 10 miles of Town 'n' Country. Farther out — Clearwater, Wesley Chapel, Lutz, and beyond — there's a $20 trip fee.":
       "Gratis hasta 10 millas de Town 'n' Country. Más lejos (Clearwater, Wesley Chapel, Lutz y otras zonas) se cobran $20 por el viaje.",
     "Labor warranty": "Garantía de mano de obra",
-    "30 days on my labor. New parts are covered by their manufacturer's warranty. Parts you bring yourself are installed as-is.":
-      "Mi trabajo tiene 30 días de garantía. Las piezas nuevas tienen la garantía del fabricante. Las piezas que traigas tú se instalan tal como vienen.",
+    "30 days on labor, unlimited fixes for the same issue within that window (doesn't restart the clock). New parts carry the manufacturer's warranty. Customer-supplied parts are installed as-is; diagnosing a defective customer part is billable.":
+      "30 días de garantía en la mano de obra, con arreglos ilimitados para el mismo problema dentro de ese tiempo (sin reiniciar el conteo). Las piezas nuevas tienen la garantía del fabricante. Las piezas que traiga el cliente se instalan tal como vienen; diagnosticar una pieza defectuosa del cliente se cobra.",
     "Payment": "Formas de pago",
-    "Cash, Cash App ($buildsbyvic), or tap to pay — contactless card, Apple Pay, or Google Pay through Cash App. Payment is due when the work is done.":
-      "Efectivo, Cash App ($buildsbyvic) o pagando con un toque: tarjeta, Apple Pay o Google Pay a través de Cash App. Se paga cuando el trabajo está terminado.",
+    "Cash, Cash App ($buildsbyvic), or card (tap to pay), due at completion.":
+      "Efectivo, Cash App ($buildsbyvic) o tarjeta (pagando con un toque), al terminar el trabajo.",
+    "Unclaimed devices": "Equipos sin recoger",
+    "Unpaid balances are held under Florida lien law. Paid devices not picked up within 90 days of the ready notice are considered abandoned.":
+      "Si hay un saldo pendiente, el equipo se retiene según la ley de gravámenes de la Florida. Los equipos pagados que no se recojan en 90 días desde el aviso de que están listos se consideran abandonados.",
 
     // ---------- Booking ----------
     "Book an appointment": "Haz tu cita",
@@ -407,12 +410,15 @@ window.BBV_ES = {
     "Will you contact me before doing anything beyond diagnosis?": "¿Me avisas antes de hacer algo más que el diagnóstico?",
     "Every time. I'll call or text you with what I found and what it costs. Nothing past the diagnosis happens until you say yes. No \"while I was in there\" surprises.":
       "Siempre. Te llamo o te mando un texto con lo que encontré y lo que cuesta. No hago nada más allá del diagnóstico hasta que me digas que sí. Nada de sorpresas del tipo \"ya que estaba ahí\".",
+    "Can I approve the repair over text?": "¿Puedo aprobar el arreglo por texto?",
+    "Yep — most people do. After the diagnosis I'll text you what I found and the price. Reply yes and I'll get started; that text counts as your approval and goes on your job sheet. If anything changes after that, I'll check with you again before doing it.":
+      "Claro, casi todo el mundo lo hace así. Después del diagnóstico te mando un texto con lo que encontré y el precio. Me contestas que sí y empiezo; ese texto cuenta como tu aprobación y queda anotado en tu hoja de trabajo. Si algo cambia después, te vuelvo a consultar antes de hacerlo.",
     "What happens to my data?": "¿Qué pasa con mi información?",
-    "Nothing. I'm fixing your computer, not reading it. I only ask for your password if the repair actually needs it, and that's optional. If there's any chance a drive is on its way out, I'll tell you to back up first — and I can do the backup if you want.":
-      "Nada. Estoy arreglando tu computadora, no leyéndola. Solo te pido la contraseña si el arreglo de verdad la necesita, y es opcional. Si hay alguna posibilidad de que un disco esté fallando, te digo que guardes una copia de tus archivos primero, y si quieres, la hago yo.",
+    "Nothing. I'm fixing your computer, not reading it. I only open files or accounts when the repair actually needs it, and I never copy your data unless you asked me to back it up. Heads up: backing up is on you unless you pay me for a backup — if a drive is already dying, it can fail mid-repair even when nothing's done wrong. If I think yours is on its way out, I'll tell you before I start.":
+      "Nada. Estoy arreglando tu computadora, no leyéndola. Solo abro archivos o cuentas cuando el arreglo de verdad lo necesita, y nunca copio tu información a menos que me hayas pedido un respaldo. Ojo: guardar una copia de tus archivos te toca a ti, a menos que me pagues para que la haga yo. Si un disco ya se está muriendo, puede fallar en medio del arreglo aunque nadie haya hecho nada mal. Si creo que el tuyo está fallando, te lo digo antes de empezar.",
     "Is there a warranty on the work?": "¿El trabajo tiene garantía?",
-    "30 days on my labor. If the same problem comes back in that window, I fix it at no labor charge. New parts are covered by the manufacturer's warranty. If you bring your own parts, I'll install them, but I can't warranty a part I didn't pick.":
-      "Mi mano de obra tiene 30 días de garantía. Si el mismo problema vuelve en ese tiempo, te lo arreglo sin cobrarte la mano de obra. Las piezas nuevas tienen la garantía del fabricante. Si traes tus propias piezas, te las instalo, pero no le puedo dar garantía a una pieza que no escogí yo.",
+    "30 days on my labor. If the same problem from my work comes back in that window, I fix it at no labor charge — as many times as it takes within those 30 days. Warranty fixes don't restart the clock. It doesn't cover new or unrelated problems, drops or spills, changes you make after pickup, viruses, or someone else working on it. New parts are covered by their manufacturer.":
+      "Mi mano de obra tiene 30 días de garantía. Si el mismo problema de mi trabajo vuelve en ese tiempo, te lo arreglo sin cobrarte la mano de obra, las veces que haga falta dentro de esos 30 días. Los arreglos de garantía no reinician el conteo. No cubre problemas nuevos o que no tengan que ver, golpes o líquidos derramados, cambios que hagas después de recogerla, virus, ni que otra persona le meta mano. Las piezas nuevas tienen la garantía del fabricante.",
     "Can I see labor and parts broken out separately?": "¿Me puedes desglosar la mano de obra y las piezas por separado?",
     "Always. My prices are labor only, and parts are quoted separately. At the end of every job you get a signed record of exactly what I did, what I used, and what you paid — that's your receipt.":
       "Siempre. Mis precios son solo de mano de obra, y las piezas se cotizan aparte. Al final de cada trabajo te llevas un registro firmado de exactamente lo que hice, lo que usé y lo que pagaste: ese es tu recibo.",
@@ -423,8 +429,8 @@ window.BBV_ES = {
     "Most upgrades and installs are same-day — usually an hour or two. Diagnostics and repairs depend on what I find, but standard turnaround is 3–5 business days. Waiting on a part? I'll tell you that up front, not after.":
       "Casi todos los upgrades e instalaciones se hacen el mismo día, normalmente en una o dos horas. Los diagnósticos y arreglos dependen de lo que encuentre, pero lo normal es de 3 a 5 días hábiles. ¿Hay que esperar por una pieza? Te lo digo desde el principio, no después.",
     "Can I bring my own parts?": "¿Puedo traer mis propias piezas?",
-    "Absolutely — a lot of my jobs are exactly that. I'll check compatibility before I install anything. Just know the warranty on the part itself is with whoever sold it to you; my 30 days covers my labor.":
-      "¡Claro! Muchos de mis trabajos son justamente eso. Antes de instalar nada, chequeo que todo sea compatible. Eso sí: la garantía de la pieza es con quien te la vendió; mis 30 días cubren mi mano de obra.",
+    "Absolutely — a lot of my jobs are exactly that. I'll check compatibility before I install anything. Just know your parts go in as-is: the warranty on the part is with whoever sold it to you, and if one turns out to be dead or defective, the time I spend tracking that down is billable.":
+      "¡Claro! Muchos de mis trabajos son justamente eso. Antes de instalar nada, chequeo que todo sea compatible. Eso sí: tus piezas se instalan tal como vienen. La garantía de la pieza es con quien te la vendió, y si alguna resulta estar muerta o defectuosa, el tiempo que me paso averiguándolo se cobra.",
     "Do you work on laptops and prebuilts?": "¿Trabajas con laptops y PCs prearmadas?",
     "Yes. Prebuilts (Corsair, CyberPower, iBuyPower, Dell, HP, you name it) and Windows laptops. If your laptop needs board-level repair or a specific part I can't source, I'll tell you straight instead of guessing.":
       "Sí. PCs prearmadas (Corsair, CyberPower, iBuyPower, Dell, HP, la que sea) y laptops con Windows. Si tu laptop necesita un arreglo en la motherboard o una pieza específica que no puedo conseguir, te lo digo claro en vez de inventar.",
@@ -436,8 +442,8 @@ window.BBV_ES = {
     "Sí. Puedo explicarte todo en español, y el acuerdo de servicio también está disponible en español.":
       "Sí. Puedo explicarte todo en español, y el acuerdo de servicio también está disponible en español.",
     "What if I can't pick up my PC right away?": "¿Y si no puedo recoger mi PC enseguida?",
-    "No problem — just let me know. If I don't hear from you for 30 days after it's ready, I'll reach out using the info on your form, so keep it current. The full details are in the service agreement you sign at check-in.":
-      "No hay problema, solo avísame. Si pasan 30 días desde que está lista y no sé nada de ti, te contacto con los datos de tu formulario, así que mantenlos al día. Todos los detalles están en el acuerdo de servicio que firmas cuando dejas la PC.",
+    "No problem — just let me know. I'll text you when it's ready, and if I don't hear back within 30 days I'll reach out again, so keep your contact info current. If there's an unpaid balance, Florida law lets me hold the device until it's paid. If it's paid up but nobody claims it within 90 days of my first notice, it's considered abandoned and I can recycle it. The full details are in the service agreement you sign at check-in.":
+      "No hay problema, solo avísame. Te mando un texto cuando esté lista, y si en 30 días no sé nada de ti, te vuelvo a contactar, así que mantén tus datos al día. Si queda un saldo pendiente, la ley de la Florida me permite quedarme con el equipo hasta que se pague. Si ya está pagado pero nadie lo recoge en 90 días desde mi primer aviso, se considera abandonado y lo puedo reciclar. Todos los detalles están en el acuerdo de servicio que firmas cuando dejas la PC.",
     "This is the same standard I hold myself to": "Esto mismo me lo exijo yo",
     "— every quote up front, every repair explained, nothing done without your OK.":
       ": el precio por delante, cada arreglo explicado y no se hace nada sin tu visto bueno.",
