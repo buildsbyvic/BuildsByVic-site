@@ -42,7 +42,7 @@ window.BBV_ES = {
     "I build, fix, and upgrade PCs for people across Tampa Bay — no store upsells, no guesswork, just honest work at a fair price. Book online in a couple minutes.":
       "Armo, arreglo y mejoro PCs en toda el área de Tampa Bay. Sin venderte cosas de más y sin adivinar: trabajo honesto a un precio justo. Haz tu cita online en un par de minutos.",
     "Book a Service": "Haz tu cita",
-    "See Our Work": "Mira mis trabajos",
+    "See My Work": "Mira mis trabajos",
     "trained technician": "técnico entrenado",
     "Flat-rate": "Precio fijo",
     "transparent pricing": "claro desde el inicio",
@@ -276,8 +276,8 @@ window.BBV_ES = {
     "All done and tested. Ready whenever you are.": "Terminada y probada. Recógela cuando quieras.",
     "Complete": "Terminado",
     "Completed": "Entregada",
-    "Picked up and closed out. Thanks for trusting BuildsByVic with your PC.":
-      "Ya la recogiste y el caso está cerrado. Gracias por confiarle tu PC a BuildsByVic.",
+    "Picked up and closed out. Thanks for trusting me with your PC.":
+      "Ya la recogiste y el caso está cerrado. Gracias por confiarme tu PC.",
     "Status looks off?": "¿Algo no te cuadra?",
     "Reach out any time and I'll clarify exactly where things stand.":
       "Escríbeme cuando quieras y te digo exactamente en qué va la cosa.",
@@ -299,7 +299,7 @@ window.BBV_ES = {
       "Hay un error en el sistema. Contacta a BuildsByVic directamente.",
     "Something went wrong. Please try again or contact BuildsByVic directly.":
       "Algo salió mal. Prueba otra vez o contacta a BuildsByVic directamente.",
-    "Something went wrong checking your status. Please try again or contact us directly.":
+    "Something went wrong checking your status. Please try again or contact me directly.":
       "No pude chequear el estado. Prueba otra vez o contáctame directamente.",
 
     // ---------- About ----------
@@ -396,29 +396,53 @@ window.BBV_ES = {
     // ---------- Before You Book ----------
     "Before you book": "Antes de reservar",
     "Questions worth asking any PC repair shop.": "Preguntas que vale la pena hacerle a cualquier taller de PCs.",
-    "Not just us. Any of them. Most people don't think about what to ask until something's already gone wrong — a few questions up front save you from most of that.":
-      "No solo a mí: a cualquiera. A casi nadie se le ocurre qué preguntar hasta que ya algo salió mal. Con un par de preguntas al principio te evitas la mayoría de esos líos.",
+    "These are the questions you should ask any repair shop — including me. Here's how I answer them.":
+      "Estas son las preguntas que deberías hacerle a cualquier taller, incluyéndome a mí. Así las respondo yo.",
     "Can I get a price before you start?": "¿Me puedes dar el precio antes de empezar?",
-    "A shop should give you a diagnostic fee upfront, and a real quote before any actual repair begins — not an estimate that turns into a surprise total once it's done. If a place won't commit to a number until after the work is finished, that's your answer.":
-      "Un taller debe decirte desde el principio cuánto cuesta el diagnóstico y darte un precio de verdad antes de empezar el arreglo, no un estimado que al final se convierte en una cuenta sorpresa. Si no quieren comprometerse con un número hasta terminar el trabajo, ahí tienes tu respuesta.",
+    "Yes. Diagnostic is $40, and after that you get a real quote — a number, not a range that magically grows. If something changes mid-job (it happens — I've had a \"simple\" cooler swap turn into a power cable hunt), I stop and tell you before anything gets added.":
+      "Sí. El diagnóstico cuesta $40, y después te doy un precio de verdad: un número, no un rango que crece por arte de magia. Si algo cambia en medio del trabajo (pasa; una vez un cambio de disipador \"sencillo\" se me convirtió en una cacería de cables de corriente), paro y te aviso antes de agregar cualquier cosa.",
     "Does the diagnostic fee count toward the repair?": "¿Lo que pago por el diagnóstico se descuenta del arreglo?",
-    "Reasonable shops credit it. If you're paying twice — once to look, once to fix — ask why.":
-      "Un taller razonable te lo descuenta. Si estás pagando dos veces (una por revisar y otra por arreglar), pregunta por qué.",
+    "It does. If you go ahead with the fix, the $40 comes off your bill. If you decide not to, you're paying for the time I spend finding the problem — and you still walk away knowing exactly what's wrong.":
+      "Sí. Si decides hacer el arreglo, los $40 se descuentan de la cuenta. Si decides no hacerlo, estás pagando el tiempo que me paso buscando el problema, y de todas formas te vas sabiendo exactamente qué es lo que tiene.",
     "Will you contact me before doing anything beyond diagnosis?": "¿Me avisas antes de hacer algo más que el diagnóstico?",
-    "You should approve the price before work starts, not find out what happened when you pick it up. A vague answer here is worth noticing.":
-      "Tú tienes que aprobar el precio antes de que empiece el trabajo, no enterarte de lo que pasó cuando vas a recoger. Si aquí te responden con rodeos, presta atención.",
+    "Every time. I'll call or text you with what I found and what it costs. Nothing past the diagnosis happens until you say yes. No \"while I was in there\" surprises.":
+      "Siempre. Te llamo o te mando un texto con lo que encontré y lo que cuesta. No hago nada más allá del diagnóstico hasta que me digas que sí. Nada de sorpresas del tipo \"ya que estaba ahí\".",
     "What happens to my data?": "¿Qué pasa con mi información?",
-    "A repair almost never requires anyone to go through your personal files. Ask directly how your data's handled — it's your information, not theirs to look through.":
-      "Para un arreglo casi nunca hace falta que nadie se meta en tus archivos personales. Pregunta directamente cómo van a tratar tu información: es tuya, y nadie tiene por qué estar mirándola.",
+    "Nothing. I'm fixing your computer, not reading it. I only ask for your password if the repair actually needs it, and that's optional. If there's any chance a drive is on its way out, I'll tell you to back up first — and I can do the backup if you want.":
+      "Nada. Estoy arreglando tu computadora, no leyéndola. Solo te pido la contraseña si el arreglo de verdad la necesita, y es opcional. Si hay alguna posibilidad de que un disco esté fallando, te digo que guardes una copia de tus archivos primero, y si quieres, la hago yo.",
     "Is there a warranty on the work?": "¿El trabajo tiene garantía?",
-    "If the same issue comes back a week later, are you paying again? A shop confident in their own work will stand behind it for at least a little while.":
-      "Si el mismo problema vuelve a la semana, ¿tienes que pagar otra vez? Un taller que confía en su trabajo responde por él, aunque sea por un tiempo.",
+    "30 days on my labor. If the same problem comes back in that window, I fix it at no labor charge. New parts are covered by the manufacturer's warranty. If you bring your own parts, I'll install them, but I can't warranty a part I didn't pick.":
+      "Mi mano de obra tiene 30 días de garantía. Si el mismo problema vuelve en ese tiempo, te lo arreglo sin cobrarte la mano de obra. Las piezas nuevas tienen la garantía del fabricante. Si traes tus propias piezas, te las instalo, pero no le puedo dar garantía a una pieza que no escogí yo.",
     "Can I see labor and parts broken out separately?": "¿Me puedes desglosar la mano de obra y las piezas por separado?",
-    "One flat number with no explanation makes it hard to know what you're actually paying for. A clear breakdown isn't too much to ask.":
-      "Un solo número sin explicación no te deja saber qué estás pagando de verdad. Pedir un desglose claro no es pedir demasiado.",
-    "This is the same standard we hold ourselves to": "Esto mismo me lo exijo yo",
+    "Always. My prices are labor only, and parts are quoted separately. At the end of every job you get a signed record of exactly what I did, what I used, and what you paid — that's your receipt.":
+      "Siempre. Mis precios son solo de mano de obra, y las piezas se cotizan aparte. Al final de cada trabajo te llevas un registro firmado de exactamente lo que hice, lo que usé y lo que pagaste: ese es tu recibo.",
+    "Do you come to me, or do I bring it to you?": "¿Vienes tú, o te la llevo yo?",
+    "Either. I do drop-off and on-site. On-site is free within 10 miles of Town 'n' Country; farther out (Clearwater, Wesley Chapel, Lutz) it's a $20 trip fee. Some jobs are better done at my place, and I'll tell you if yours is one of them.":
+      "Como prefieras: me la puedes traer o voy a donde estás. A domicilio es gratis hasta 10 millas de Town 'n' Country; más lejos (Clearwater, Wesley Chapel, Lutz) se cobran $20 por el viaje. Algunos trabajos salen mejor en mi taller, y si el tuyo es uno de esos, te lo digo.",
+    "How long will it take?": "¿Cuánto se demora?",
+    "Most upgrades and installs are same-day — usually an hour or two. Diagnostics and repairs depend on what I find, but standard turnaround is 3–5 business days. Waiting on a part? I'll tell you that up front, not after.":
+      "Casi todos los upgrades e instalaciones se hacen el mismo día, normalmente en una o dos horas. Los diagnósticos y arreglos dependen de lo que encuentre, pero lo normal es de 3 a 5 días hábiles. ¿Hay que esperar por una pieza? Te lo digo desde el principio, no después.",
+    "Can I bring my own parts?": "¿Puedo traer mis propias piezas?",
+    "Absolutely — a lot of my jobs are exactly that. I'll check compatibility before I install anything. Just know the warranty on the part itself is with whoever sold it to you; my 30 days covers my labor.":
+      "¡Claro! Muchos de mis trabajos son justamente eso. Antes de instalar nada, chequeo que todo sea compatible. Eso sí: la garantía de la pieza es con quien te la vendió; mis 30 días cubren mi mano de obra.",
+    "Do you work on laptops and prebuilts?": "¿Trabajas con laptops y PCs prearmadas?",
+    "Yes. Prebuilts (Corsair, CyberPower, iBuyPower, Dell, HP, you name it) and Windows laptops. If your laptop needs board-level repair or a specific part I can't source, I'll tell you straight instead of guessing.":
+      "Sí. PCs prearmadas (Corsair, CyberPower, iBuyPower, Dell, HP, la que sea) y laptops con Windows. Si tu laptop necesita un arreglo en la motherboard o una pieza específica que no puedo conseguir, te lo digo claro en vez de inventar.",
+    "How do I pay?": "¿Cómo pago?",
+    "Cash, Cash App ($buildsbyvic), or tap to pay — card, Apple Pay, or Google Pay. Payment is due when the job's done, before pickup or before I leave.":
+      "Efectivo, Cash App ($buildsbyvic) o pagando con un toque: tarjeta, Apple Pay o Google Pay. Se paga cuando el trabajo está terminado, antes de recoger la PC o antes de que yo me vaya.",
+    // Already in Spanish on the English page, so it stays the same
+    "¿Hablas español?": "¿Hablas español?",
+    "Sí. Puedo explicarte todo en español, y el acuerdo de servicio también está disponible en español.":
+      "Sí. Puedo explicarte todo en español, y el acuerdo de servicio también está disponible en español.",
+    "What if I can't pick up my PC right away?": "¿Y si no puedo recoger mi PC enseguida?",
+    "No problem — just let me know. If I don't hear from you for 30 days after it's ready, I'll reach out using the info on your form, so keep it current. The full details are in the service agreement you sign at check-in.":
+      "No hay problema, solo avísame. Si pasan 30 días desde que está lista y no sé nada de ti, te contacto con los datos de tu formulario, así que mantenlos al día. Todos los detalles están en el acuerdo de servicio que firmas cuando dejas la PC.",
+    "This is the same standard I hold myself to": "Esto mismo me lo exijo yo",
     "— every quote up front, every repair explained, nothing done without your OK.":
       ": el precio por delante, cada arreglo explicado y no se hace nada sin tu visto bueno.",
+    "If a shop gets weird when you ask these, that's your answer. Me? I'd rather you ask. — Vic":
+      "Si un taller se pone raro cuando le haces estas preguntas, ahí tienes tu respuesta. ¿Yo? Prefiero que me preguntes. — Vic",
 
     // ---------- Thank-you & 404 ----------
     "Got it — message sent.": "¡Listo! Mensaje enviado.",
@@ -435,7 +459,6 @@ window.BBV_ES = {
     "bio-3": "De ahí empecé a armar y mejorar PCs para mis compañeros de escuela, y ahí fue donde de verdad aprendí a trabajar con las expectativas y el presupuesto de otras personas, no solo con los míos. Eso me llevó a mi primer trabajo pagado en PCG, una tienda local especializada en PCs gaming a la medida, y más tarde a trabajar como técnico en Geek Squad, donde cogí experiencia diagnosticando y arreglando una variedad de equipos mucho más grande.",
     "bio-4": "BuildsByVic es el resultado de <span class=\"bio-hov\" data-target=\"6\">juntar todo eso y hacerlo a mi manera</span>: precios directos, recomendaciones honestas y el mismo cuidado por los detalles, ya sea una PC armada desde cero o un arreglo rápido. Estoy en Tampa y también trabajo en Lutz, Wesley Chapel, Carrollwood y Clearwater. Si tu PC necesita ayuda, o llevas tiempo queriendo armar por fin la máquina que tienes en mente, cuenta conmigo. Hablo español e inglés, así que escríbeme en el idioma que te sea más cómodo.",
     "review-jackson": "\"Terminó rápido y con eficiencia, y me dejó participar en el armado. Así sentí que era <em>mi</em> PC. Solo piezas de alta calidad, sin atajos. Hace año y medio que la tengo y hasta ahora ningún problema.\"",
-    "byb-closing": "Ninguna de estas preguntas es difícil. Si un taller titubea con cualquiera de ellas, ese titubeo <em>es</em> la respuesta.",
     "thanks-lede": "Gracias por escribirme. Te respondo pronto, casi siempre en un día. Si es urgente, llama o manda un texto al <a href=\"tel:8134443599\" style=\"color:var(--blue);\">(813) 444-3599</a>."
   },
 
@@ -452,20 +475,20 @@ window.BBV_ES = {
     "Book a PC repair, upgrade, or diagnostic appointment online, or request a quote for a custom build.":
       "Haz online tu cita para arreglo, upgrade o diagnóstico de PC, o pide el precio de una PC a tu medida.",
     "Contact — BuildsByVic": "Contacto — BuildsByVic",
-    "Get in touch with BuildsByVic — Tampa, FL PC building and repair. Call, text, email, or send a message directly.":
-      "Contacta a BuildsByVic, armado y arreglo de PCs en Tampa, FL. Llama, manda un texto o un correo, o envía un mensaje.",
+    "Questions about your PC or a build? Call, text, email, or send me a message — Tampa, FL PC building and repair.":
+      "¿Preguntas sobre tu PC o sobre una PC a tu medida? Llámame, mándame un texto o un correo, o escríbeme un mensaje. Armado y arreglo de PCs en Tampa, FL.",
     "Track Your Repair — BuildsByVic": "Sigue tu Arreglo — BuildsByVic",
     "Check the status of your PC repair or build with your ticket number and contact info.":
       "Chequea cómo va el arreglo o el armado de tu PC con tu número de ticket y tus datos de contacto.",
     "About — BuildsByVic": "Sobre mí — BuildsByVic",
-    "Meet Vic — a Tampa-based PC builder and technician with a Geek Squad background, now running BuildsByVic independently.":
-      "Conoce a Vic, técnico y armador de PCs en Tampa, con experiencia en Geek Squad y ahora al frente de BuildsByVic.",
+    "I'm Vic — a Tampa-based PC builder and technician with a Geek Squad background, now running BuildsByVic on my own.":
+      "Soy Vic, técnico y armador de PCs en Tampa, con experiencia en Geek Squad y ahora al frente de BuildsByVic por mi cuenta.",
     "Portfolio — BuildsByVic": "Trabajos — BuildsByVic",
-    "Recent PC builds and the styles BuildsByVic can create — from stealthy mini-ITX to full RGB showpieces.":
-      "PCs armadas recientemente y los estilos que BuildsByVic puede crear: desde una mini-ITX discreta hasta una con RGB para lucirla.",
+    "Recent client builds and the styles I can create — from stealthy mini-ITX to full RGB showpieces.":
+      "PCs de clientes armadas recientemente y los estilos que puedo crear: desde una mini-ITX discreta hasta una con RGB para lucirla.",
     "Before You Book — BuildsByVic": "Antes de Reservar — BuildsByVic",
-    "Questions worth asking any PC repair shop before you hire them — not just us, any of them.":
-      "Preguntas que vale la pena hacerle a cualquier taller de PCs antes de contratarlo, no solo a mí.",
+    "Questions you should ask any PC repair shop before you hire them — including me. Here's how I answer them.":
+      "Preguntas que deberías hacerle a cualquier taller de PCs antes de contratarlo, incluyéndome a mí. Así las respondo yo.",
     "Message Sent — BuildsByVic": "Mensaje Enviado — BuildsByVic",
     "Page Not Found — BuildsByVic": "Página No Encontrada — BuildsByVic"
   },
