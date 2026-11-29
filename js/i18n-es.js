@@ -68,7 +68,7 @@ window.BBV_ES = {
     "Upgrades": "Upgrades",
     "More RAM, a faster SSD, a new GPU — I'll install it clean and make sure everything's actually using it.":
       "Más RAM, un SSD más rápido o una tarjeta de video nueva: te la instalo bien limpio y me aseguro de que la PC de verdad le esté sacando provecho.",
-    "From $45": "Desde $45",
+    "From $10": "Desde $10",
     "View all services & pricing →": "Ver servicios y precios →",
     "Close-up detail of a client PC build, GPU and RGB fans":
       "Detalle de cerca de la PC de un cliente: tarjeta de video y ventiladores RGB",
@@ -145,6 +145,34 @@ window.BBV_ES = {
     "Reach out directly — most one-off jobs can still be quoted and booked.":
       "Escríbeme directo. Casi cualquier trabajo especial se puede cotizar y cuadrar.",
     "Get in Touch": "Contáctame",
+    "CPU Cooler Install (Air)": "Instalación de disipador de CPU (aire)",
+    "Old cooler off, CPU cleaned and repasted, new cooler mounted — then I check your temps to make sure it's actually doing its job.":
+      "Quito el disipador viejo, limpio el procesador, le pongo pasta térmica nueva y monto el nuevo. Después chequeo las temperaturas para asegurarme de que de verdad está enfriando.",
+    "AIO Liquid Cooler Install": "Instalación de enfriamiento líquido AIO",
+    "Old cooler out, fresh paste, radiator and pump mounted, cables managed clean, and fan and pump curves tuned — then stress-tested before you get it back.":
+      "Quito el disipador viejo, pongo pasta nueva, monto el radiador y la bomba, organizo los cables y ajusto las curvas de los ventiladores y la bomba. Antes de devolvértela, la pongo a prueba a toda máquina.",
+    "~1-1.5 hrs": "~1-1.5 horas",
+    "Case Fan Install": "Instalación de ventiladores",
+    "Fans mounted and wired (daisy-chained where it makes sense), with RGB and control software set up. $10 per fan, or $30 for a 3-pack.":
+      "Monto y conecto los ventiladores (en cadena cuando conviene) y te dejo configurado el RGB y su programa. $10 por ventilador, o $30 el paquete de 3.",
+    "$10/fan": "$10 c/u",
+    "Power Supply Replacement": "Cambio de fuente de poder",
+    "Old PSU out, new one in, every power cable re-routed and managed clean — then I verify everything runs stable under load.":
+      "Saco la fuente vieja, pongo la nueva y vuelvo a pasar y organizar todos los cables de corriente. Después compruebo que todo funcione estable con la PC trabajando duro.",
+    "Policies": "Políticas",
+    "The fine print, in plain English.": "La letra chiquita, bien clarito.",
+    "Diagnostic fee": "Costo del diagnóstico",
+    "$40 to diagnose. If you go ahead with the repair, that $40 comes off your bill. If you decide not to, the diagnostic fee still applies.":
+      "El diagnóstico cuesta $40. Si decides hacer el arreglo, esos $40 se descuentan de la cuenta. Si decides no hacerlo, el diagnóstico igual se cobra.",
+    "On-site / mobile service": "Servicio a domicilio",
+    "Free within 10 miles of Town 'n' Country. Farther out — Clearwater, Wesley Chapel, Lutz, and beyond — there's a $20 trip fee.":
+      "Gratis hasta 10 millas de Town 'n' Country. Más lejos (Clearwater, Wesley Chapel, Lutz y otras zonas) se cobran $20 por el viaje.",
+    "Labor warranty": "Garantía de mano de obra",
+    "30 days on my labor. New parts are covered by their manufacturer's warranty. Parts you bring yourself are installed as-is.":
+      "Mi trabajo tiene 30 días de garantía. Las piezas nuevas tienen la garantía del fabricante. Las piezas que traigas tú se instalan tal como vienen.",
+    "Payment": "Formas de pago",
+    "Cash, Cash App ($buildsbyvic), or tap to pay — contactless card, Apple Pay, or Google Pay through Cash App. Payment is due when the work is done.":
+      "Efectivo, Cash App ($buildsbyvic) o pagando con un toque: tarjeta, Apple Pay o Google Pay a través de Cash App. Se paga cuando el trabajo está terminado.",
 
     // ---------- Booking ----------
     "Book an appointment": "Haz tu cita",
