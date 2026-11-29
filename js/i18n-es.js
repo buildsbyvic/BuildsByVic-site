@@ -105,8 +105,9 @@ window.BBV_ES = {
     "→ Part sourcing available, or bring your own parts": "→ Te consigo las piezas, o traes las tuyas",
     "→ Full assembly, cable management, and BIOS setup": "→ Armado completo, cables organizados y configuración del BIOS",
     "→ OS install and driver setup included": "→ Incluye la instalación del sistema operativo y los drivers",
-    "→ Stress-tested before you take it home": "→ Probada a toda máquina antes de que te la lleves",
+    "→ Stress-tested before handoff": "→ Probada a toda máquina antes de entregártela",
     "flat labor rate": "mano de obra, precio fijo",
+    "~3-5 hrs (usually same or next day)": "~3-5 horas (casi siempre el mismo día o al otro)",
     "Request a Build": "Pide tu PC",
     "Repair, upgrades & maintenance": "Arreglos, upgrades y mantenimiento",
     "Book any of these directly online.": "Cualquiera de estos lo puedes reservar online.",
@@ -120,8 +121,8 @@ window.BBV_ES = {
     "New drive installed and set up, with your existing data migrated over if you're upgrading in place.":
       "Te instalo y configuro el disco nuevo, y si estás reemplazando el viejo, te paso toda tu información.",
     "Dust Cleaning + Thermal Paste": "Limpieza de polvo + pasta térmica",
-    "Full interior cleanout and fresh thermal paste on your CPU (and GPU if needed) — brings temps and fan noise back down.":
-      "Limpieza completa por dentro y pasta térmica nueva en el procesador (y en la tarjeta de video si hace falta). Bajan la temperatura y el ruido de los ventiladores.",
+    "Full interior cleanout and fresh thermal paste on your CPU — brings temps and fan noise back down. GPU repaste available for +$20.":
+      "Limpieza completa por dentro y pasta térmica nueva en el procesador. Bajan la temperatura y el ruido de los ventiladores. Cambio de pasta en la tarjeta de video por +$20.",
     "RAM / GPU Installation": "Instalación de RAM / tarjeta de video",
     "New memory or graphics card installed, seated properly, and verified working before I call it done.":
       "Te instalo la memoria o la tarjeta de video nueva, bien puesta, y no doy el trabajo por terminado hasta comprobar que funciona.",
@@ -153,9 +154,10 @@ window.BBV_ES = {
       "Quito el disipador viejo, pongo pasta nueva, monto el radiador y la bomba, organizo los cables y ajusto las curvas de los ventiladores y la bomba. Antes de devolvértela, la pongo a prueba a toda máquina.",
     "~1-1.5 hrs": "~1-1.5 horas",
     "Case Fan Install": "Instalación de ventiladores",
-    "Fans mounted and wired (daisy-chained where it makes sense), with RGB and control software set up. $10 per fan, or $30 for a 3-pack.":
-      "Monto y conecto los ventiladores (en cadena cuando conviene) y te dejo configurado el RGB y su programa. $10 por ventilador, o $30 el paquete de 3.",
+    "Fans mounted and wired (daisy-chained where it makes sense), with RGB and control software set up.":
+      "Monto y conecto los ventiladores (en cadena cuando conviene) y te dejo configurado el RGB y su programa.",
     "$10/fan": "$10 c/u",
+    "or $25 for a 3-pack": "o $25 el paquete de 3",
     "Power Supply Replacement": "Cambio de fuente de poder",
     "Old PSU out, new one in, every power cable re-routed and managed clean — then I verify everything runs stable under load.":
       "Saco la fuente vieja, pongo la nueva y vuelvo a pasar y organizar todos los cables de corriente. Después compruebo que todo funcione estable con la PC trabajando duro.",
