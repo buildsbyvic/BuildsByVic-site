@@ -138,13 +138,10 @@ window.BBV_ES = {
     "Free": "Gratis",
     "~1-2 hrs": "~1-2 horas",
     "~1 hr": "~1 hora",
-    "Not sure what you need?": "¿No sabes qué te hace falta?",
-    "Start with a diagnostic and I'll walk you through your options — no pressure, no upsell.":
-      "Empieza con un diagnóstico y te explico tus opciones, sin presión y sin venderte cosas de más.",
+    "Not sure what you need, or don't see it listed?": "¿No sabes qué te hace falta, o no lo ves en la lista?",
+    "Start with a diagnostic and I'll walk you through your options — no pressure, no upsell. Need a part sourced or a one-off job? Reach out directly and I'll quote it.":
+      "Empieza con un diagnóstico y te explico tus opciones, sin presión y sin venderte cosas de más. ¿Necesitas conseguir una pieza o un trabajo especial? Escríbeme directo y te digo cuánto sale.",
     "Book a Diagnostic": "Reserva un diagnóstico",
-    "Need a part sourced or installed that's not listed?": "¿Necesitas conseguir o instalar una pieza que no está en la lista?",
-    "Reach out directly — most one-off jobs can still be quoted and booked.":
-      "Escríbeme directo. Casi cualquier trabajo especial se puede cotizar y cuadrar.",
     "Get in Touch": "Contáctame",
     "CPU Cooler Install (Air)": "Instalación de disipador de CPU (aire)",
     "Old cooler off, CPU cleaned and repasted, new cooler mounted — then I check your temps to make sure it's actually doing its job.":

@@ -409,10 +409,6 @@ h3 { font-size: 1.35rem; }
 .grid-2 > *, .grid-3 > * { min-width: 0; }
 .grid-2 h3, .grid-3 h3 { overflow-wrap: break-word; hyphens: auto; }
 .grid-2 .btn, .grid-3 .btn { white-space: normal; text-align: center; }
-/* A lone card on the last row of a 3-column grid sits in the middle column */
-@media (min-width: 861px) {
-  .grid-3 > .grid-center-last { grid-column: 2; }
-}
 @media (max-width: 860px) {
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
 }
