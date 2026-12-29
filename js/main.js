@@ -52,6 +52,7 @@
       tab.dispatchEvent(new CustomEvent('tabshow', { bubbles: true }));
     }
     list.addEventListener('click', function (e) {
+      (list.closest('.picker') || list).classList.add('used');
       var tab = e.target.closest('[role="tab"]');
       if (tab) show(tab);
     });
@@ -91,6 +92,59 @@
     });
   });
 
+  // Motion. Everything stays visible if this never runs.
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.replace('wait', 'seen');
+        watch.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
+    var pile = window.matchMedia('(min-width: 861px)').matches;
+    document.querySelectorAll('.section-head, main .card, .shot, .steps li, .ways li, .facts li, .group > h2, .faq h2, .story .print').forEach(function (el) {
+      if (el.closest('.picker, form, [role="tabpanel"], .tab-panel') || (pile && el.matches('.print'))) return;
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      var peers = Array.prototype.filter.call(el.parentElement.children, function (x) { return x.tagName === el.tagName; });
+      el.style.setProperty('--i', peers.indexOf(el) % 3);
+      el.classList.add('wait');
+      watch.observe(el);
+    });
+  }
+
+  // Edge light follows the mouse on cards and photos
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var el = e.target.closest && e.target.closest('.card, .shot, .picker-list button');
+      if (!el) return;
+      var box = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - box.left) / box.width * 100 + '%');
+      el.style.setProperty('--my', (e.clientY - box.top) / box.height * 100 + '%');
+    }, { passive: true });
+  }
+
+  // About page: snapshots pile up as the chapters pass the middle of the screen
+  var story = document.querySelector('.story');
+  if (story && 'IntersectionObserver' in window) {
+    var chapters = Array.prototype.slice.call(story.querySelectorAll('.chapter'));
+    var mark = function (now) {
+      chapters.forEach(function (c, i) {
+        c.classList.toggle('past', i < now);
+        c.classList.toggle('on', i === now);
+        c.classList.toggle('later', i > now);
+      });
+    };
+    mark(0);
+    story.classList.add('pile');
+    var middle = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) mark(chapters.indexOf(entry.target.parentElement));
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    chapters.forEach(function (c) { middle.observe(c.querySelector('.chapter-text')); });
+  }
+
   // Count calls, texts, emails and booking clicks in both analytics tools
   function track(name, detail) {
     if (window.gtag) gtag('event', name, { detail: detail });
@@ -104,8 +158,8 @@
     else if (/\/book\.html/.test(href)) track('book_click', location.pathname);
   });
 
-  // Light pulses on the circuit art: wide screens only, never with reduced motion
-  var wide = window.matchMedia('(min-width: 1680px) and (prefers-reduced-motion: no-preference)');
+  // Light pulses on the circuit art: desktops only, never with reduced motion
+  var wide = window.matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)');
   function pulses() {
     if (wide.matches && document.querySelector('main')) import('/js/circuit.js').catch(function () {});
   }

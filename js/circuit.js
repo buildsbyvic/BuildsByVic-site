@@ -1,5 +1,5 @@
-/* Faint light pulses along the circuit traces beside the page.
-   Loaded by main.js on wide screens only. Moves with transform and opacity, so
+/* Faint light pulses along the circuit traces: in the side margins on wide
+   screens, in the page header on smaller ones. Loaded by main.js on desktops. Moves with transform and opacity, so
    the browser never repaints the page for it. Routes come from tools/circuit.py. */
 const TILE = 1800;
 const SPEED = 95;              // px per second
@@ -11,30 +11,40 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const main = document.querySelector('main');
 const routes = await (await fetch(new URL('../assets/img/decor/circuit-routes.json', import.meta.url))).json();
 
-const layers = {};
-for (const side of ['left', 'right']) {
-  layers[side] = document.createElement('div');
-  layers[side].className = `pulses ${side}`;
-  layers[side].setAttribute('aria-hidden', 'true');
-  main.append(layers[side]);
+function layer(parent, side) {
+  const el = document.createElement('div');
+  el.className = `pulses ${side}`;
+  el.setAttribute('aria-hidden', 'true');
+  parent.append(el);
+  return el;
 }
+const margins = { left: layer(main, 'left'), right: layer(main, 'right') };
+const header = document.querySelector('.page-hero:not(:has(img))');
+const headerLayer = header && layer(header, 'right');
+const HEADER_SHIFT = -1010;    // matches background-position in style.css
 
 let live = 0;
 let side = 'right';
 
 function pulse() {
-  side = side === 'left' ? 'right' : 'left';
-  const scale = main.getBoundingClientRect().width / main.offsetWidth || 1;
-  const box = main.getBoundingClientRect();
+  const inHeader = !wide.matches;
+  if (inHeader && !header) return;
+  side = inHeader || side === 'left' ? 'right' : 'left';
+  const area = inHeader ? header : main;
+  const into = inHeader ? headerLayer : margins[side];
+  const shift = inHeader ? HEADER_SHIFT : 0;
+  const scale = area.getBoundingClientRect().width / area.offsetWidth || 1;
+  const box = area.getBoundingClientRect();
   const top = -box.top / scale;
   const bottom = top + innerHeight / scale;
-  const reach = ((main.offsetWidth - 1140) / 2) * 0.7;   // stay out of the faded part
+  const reach = inHeader ? Math.min(area.offsetWidth * 0.46, 560) * 0.55 : ((area.offsetWidth - 1140) / 2) * 0.7;   // stay out of the faded part
+  const edge = inHeader ? 12 : 90;
   const seen = [];
   for (const r of routes[side]) {
     if (r[r.length - 2] > reach) continue;
-    for (let y = Math.floor(top / TILE) * TILE; y < bottom; y += TILE) {
+    for (let y = Math.floor((top - shift) / TILE) * TILE + shift; y < bottom; y += TILE) {
       const a = r[1] + y, b = r[r.length - 1] + y;
-      if (Math.min(a, b) > Math.max(top, 0) + 90 && Math.max(a, b) < Math.min(bottom, main.offsetHeight) - 40) seen.push([r, y]);
+      if (Math.min(a, b) > Math.max(top, 0) + edge && Math.max(a, b) < Math.min(bottom, area.offsetHeight) - 12) seen.push([r, y]);
     }
   }
   if (!seen.length) return;
@@ -54,7 +64,7 @@ function pulse() {
   const duration = (length / SPEED / travel) * 1000;
 
   const dot = document.createElement('i');
-  layers[side].append(dot);
+  into.append(dot);
   live += 1;
   dot.animate([{ opacity: 0 }, { opacity: 0.6, offset: 0.15 }, { opacity: 0.6, offset: 0.88 }, { opacity: 0 }], { duration });
   dot.animate(frames, { duration }).finished.catch(() => {}).then(() => { dot.remove(); live -= 1; });
@@ -62,7 +72,7 @@ function pulse() {
 
 (function next() {
   setTimeout(() => {
-    if (wide.matches && !calm.matches && !document.hidden && live < MAX) pulse();
+    if (!calm.matches && !document.hidden && live < MAX) pulse();
     next();
   }, GAP[0] + Math.random() * (GAP[1] - GAP[0]));
 })();

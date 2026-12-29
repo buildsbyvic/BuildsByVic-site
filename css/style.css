@@ -256,12 +256,62 @@ a.card:hover { border-color: var(--blue); background: var(--surface-hi); }
 .viewer-bar button:hover { border-color: var(--blue); }
 
 /* ---------- About ---------- */
-.story { display: grid; gap: 56px; }
-.story .split:nth-child(even) > :first-child { order: 2; }
-.story p { color: var(--slate); font-size: 1.05rem; }
-.story h2 { font-size: 1.5rem; margin-bottom: 12px; }
-.story img { width: 100%; max-height: 380px; object-fit: cover; }
-@media (max-width: 860px) { .story .split:nth-child(even) > :first-child { order: 0; } .story { gap: 40px; } .story .split { gap: 20px; } }
+.about-hero h1 { font-size: clamp(2.7rem, 6.4vw, 4.6rem); }
+.about-hero .hero-img img { aspect-ratio: 5 / 4; max-height: none; object-position: center 38%; }
+.hero-img figcaption { position: relative; margin-top: 12px; color: var(--slate-dim); font-size: 0.9rem; }
+
+/* Photos are shown as snapshots. On wide screens they pile up in one place
+   while the chapters scroll past, joined by a trace that fills in as you go. */
+.print { background: #EDF1F5; color: #27303D; padding: 10px 10px 0; border-radius: 4px; box-shadow: 0 18px 44px rgba(0,0,0,0.5); }
+.split .print img, .print img { width: 100%; border: 0; border-radius: 2px; }
+.print figcaption { padding: 9px 4px 11px; font: 500 0.95rem/1.3 var(--font-display); }
+.chapter + .chapter { margin-top: 60px; }
+.chapter .print { --tilt: -1.6deg; width: min(100%, 420px); margin: 0 auto 28px; transform: rotate(var(--tilt)); }
+.chapter:nth-child(even) .print { --tilt: 1.8deg; }
+.chapter .print.tall { max-width: 300px; }
+.chapter .print.slim { max-width: 250px; }
+.chapter-text h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.chapter-text p { color: var(--slate); font-size: 1.1rem; margin-top: 14px; max-width: 46ch; text-wrap: pretty; }
+@media (min-width: 861px) {
+  /* 0.8vh because desktop pages are zoomed to 125% */
+  .story { --vh: 0.8vh; display: grid; grid-template-columns: minmax(0, 1.1fr) 52px minmax(0, 1fr); column-gap: 26px; position: relative; }
+  .chapter { display: contents; }
+  .chapter-text { grid-column: 3; min-height: max(420px, calc(74 * var(--vh))); display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .chapter:nth-child(1) { --row: 1; } .chapter:nth-child(2) { --row: 2; } .chapter:nth-child(3) { --row: 3; } .chapter:nth-child(4) { --row: 4; } .chapter:nth-child(5) { --row: 5; }
+  .chapter-text { grid-row: var(--row); }
+  .chapter + .chapter { margin: 0; }
+  .chapter .print { grid-column: 1; grid-row: var(--row); align-self: center; justify-self: center; width: 100%; margin: 0; }
+  .chapter .print.wide { max-width: 470px; } .chapter .print.tall { max-width: 330px; } .chapter .print.slim { max-width: 270px; }
+
+  .story.pile .print { grid-row: 1 / span 5; align-self: start; position: sticky; top: max(84px, calc(50 * var(--vh) - var(--half) + 24px)); transition: opacity 0.45s, transform 0.65s cubic-bezier(0.2, 0.9, 0.25, 1), filter 0.65s; }
+  .story.pile .wide { --half: 175px; } .story.pile .tall { --half: 240px; } .story.pile .slim { --half: 255px; }
+  .story.pile .chapter:nth-child(1) .print { --tilt: -3deg; --x: -34px; }
+  .story.pile .chapter:nth-child(2) .print { --tilt: 2.5deg; --x: 40px; }
+  .story.pile .chapter:nth-child(3) .print { --tilt: -1.8deg; --x: 0px; }
+  .story.pile .chapter:nth-child(4) .print { --tilt: 3deg; --x: 26px; }
+  .story.pile .chapter:nth-child(5) .print { --tilt: -1.2deg; --x: -6px; }
+  .story.pile .print { transform: translate(var(--x), 0) rotate(var(--tilt)); }
+  .story.pile .chapter.later .print { opacity: 0; transform: translate(calc(var(--x) + 40px), 90px) rotate(calc(var(--tilt) * -3)) scale(1.08); }
+  .story.pile .chapter.past .print { filter: brightness(0.42); }
+
+  /* The trace */
+  .story::before, .story::after { content: ""; grid-column: 2; grid-row: 1 / span 5; justify-self: start; width: 2px; margin: calc(37 * var(--vh)) 0; margin-left: 10px; background: var(--border); }
+  .story::after { background: linear-gradient(to bottom, var(--blue-dim), var(--blue) 90%, #BFE3FF); transform-origin: top; }
+  .chapter-text::before { content: ""; position: absolute; left: -76px; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 5px; border-radius: 50%; border: 3px solid #3A4659; background: var(--bg); z-index: 1; transition: border-color 0.3s, background 0.3s, box-shadow 0.3s; }
+  .chapter-text::after { content: ""; position: absolute; left: -55px; top: 50%; width: 38px; height: 2px; margin-top: -1px; background: #3A4659; transition: background 0.3s; }
+  .story:not(.pile) .chapter-text::before, .chapter.on .chapter-text::before, .chapter.past .chapter-text::before { border-color: var(--blue); }
+  .chapter.on .chapter-text::before { background: #BFE3FF; box-shadow: 0 0 0 6px rgba(44,161,240,0.18), 0 0 22px rgba(44,161,240,0.7); }
+  .chapter.on .chapter-text::after { background: var(--blue); }
+  .story.pile .chapter-text > * { transition: opacity 0.4s; }
+  .story.pile .chapter:not(.on) .chapter-text > * { opacity: 0.7; }
+}
+
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; }
+.ways li { border-top: 2px solid var(--border); padding-top: 20px; position: relative; }
+.ways li::before { content: ""; position: absolute; top: -2px; left: 0; width: 64px; height: 2px; background: var(--blue); }
+.ways h3 { font-size: 1.35rem; }
+.ways p { color: var(--slate); margin-top: 8px; max-width: 48ch; }
+@media (max-width: 720px) { .ways { grid-template-columns: 1fr; gap: 28px; } }
 
 /* ---------- Questions ---------- */
 .faq details { border-bottom: 1px solid var(--border); }
@@ -372,17 +422,107 @@ td.price { color: var(--amber); font-size: 1rem; white-space: nowrap; }
   }
   main::before { left: 0; }
   main::after { right: 0; transform: scaleX(-1); background-image: url('../assets/img/decor/circuit-right.svg'); }
-  /* Light pulses, added by js/circuit.js */
-  .pulses { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 1; pointer-events: none; }
-  .pulses.right { left: auto; right: 0; transform: scaleX(-1); }
-  .pulses i { position: absolute; top: -9px; left: -9px; width: 18px; height: 18px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #BFE3FF 0 1.6px, rgba(44, 161, 240, 0.55) 2.6px, rgba(44, 161, 240, 0) 9px); }
 }
 
-/* Cards ease in as they scroll into view, in browsers that can do it without scripts */
+/* Light pulses, added by js/circuit.js */
+.pulses { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 1; pointer-events: none; }
+.pulses.right { left: auto; right: 0; transform: scaleX(-1); }
+.page-hero > .pulses { z-index: 0; }
+.pulses i { position: absolute; top: -9px; left: -9px; width: 18px; height: 18px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #BFE3FF 0 1.6px, rgba(44, 161, 240, 0.55) 2.6px, rgba(44, 161, 240, 0) 9px); }
+
+/* ---------- Circuit art in page headers, where the side margins have no room for it ---------- */
+@media (max-width: 1679px) {
+  .page-hero { overflow: clip; }
+  .page-hero > .container { z-index: 1; }
+  .page-hero:not(:has(img))::after {
+    content: ""; position: absolute; inset: 0 0 0 auto; width: min(46%, 560px); transform: scaleX(-1); pointer-events: none;
+    background: url('../assets/img/decor/circuit-right.svg') 0 -1010px / 640px 1800px repeat-y;
+    -webkit-mask-image: linear-gradient(to right, #000 35%, transparent); mask-image: linear-gradient(to right, #000 35%, transparent);
+    opacity: 0.42;
+  }
+}
+@media (max-width: 860px) { .page-hero:not(:has(img))::after { opacity: 0.2; } }
+
+/* ---------- Motion ----------
+   Everything here is decoration. main.js adds .wait only to things still below
+   the screen, so nothing is hidden without JavaScript or with reduced motion. */
+.card, .picker-list button { position: relative; }
+@media (hover: hover) {
+  /* Edge light that follows the mouse (position set in main.js) */
+  .card:not(.cta)::after, .shot::after, .picker-list button::after {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #8FD0FF, rgba(44,161,240,0.5) 40%, transparent 75%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .card:not(.cta):hover::after, .shot:hover::after, .picker-list button:hover::after { opacity: 1; }
+}
+.nav-links a { transition: color 0.15s; }
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+  .nav { view-transition-name: nav; }
+
+  .btn { transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.2s; }
+  .btn-primary:hover { box-shadow: 0 6px 26px rgba(255,138,61,0.32); transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px) scale(0.985); }
+
+  /* PCs power on: one stumble, then full brightness */
+  @keyframes power-on { 0% { filter: brightness(0.22) saturate(0.4); } 22% { filter: brightness(0.75) saturate(0.9); } 38% { filter: brightness(0.38) saturate(0.6); } 100% { filter: none; } }
+  .hero-img img { animation: power-on 1.5s ease-out backwards; }
+  .hero-img::before { animation: glow-in 1.6s 0.5s ease-out backwards; }
+  @keyframes glow-in { from { opacity: 0; } }
+  /* Slow RGB drift behind the PC */
+  .hero-img::after { content: ""; position: absolute; inset: -30px; z-index: -1; background: radial-gradient(circle at 40% 60%, rgba(150,80,255,0.26), transparent 68%); animation: drift 9s 2s ease-in-out infinite alternate backwards; }
+  .hero-img { isolation: isolate; }
+  @keyframes drift { from { opacity: 0; } to { opacity: 1; } }
+
+  .wait:not(.shot) { opacity: 0; }
+  .seen:not(.shot) { animation: rise 0.6s calc(var(--i, 0) * 80ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  .shot.wait img { filter: brightness(0.12); }
+  .shot.wait .shot-info { opacity: 0; }
+  .shot.seen img { animation: power-on 1.2s calc(var(--i, 0) * 160ms) ease-out backwards; }
+  .shot.seen .shot-info { animation: rise 0.5s calc(var(--i, 0) * 160ms + 450ms) ease-out backwards; }
+  .print.wait { transform: translateY(40px) rotate(6deg); }
+  .print.seen { animation: drop 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-40px) rotate(7deg) scale(1.07); } }
+
+  .seen .stars { width: max-content; animation: stars 0.4s calc(var(--i, 0) * 80ms + 300ms) ease-out backwards; }
+  @keyframes stars { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+  /* How it works: the current runs from step to step */
+  .steps li::after { overflow: hidden; background: linear-gradient(90deg, var(--border), var(--border)); }
+  .steps li.seen { --i: 0; }
+  .steps li.seen::after { background: linear-gradient(90deg, transparent, #8FD0FF, var(--blue), transparent) no-repeat -60% 0 / 45% 100%, var(--border); animation: current 5s 1s linear infinite; }
+  .steps li:nth-child(2).seen::after { animation-delay: 2.1s; }
+  @keyframes current { 0% { background-position: -90% 0, 0 0; } 24%, 100% { background-position: 190% 0, 0 0; } }
+  .steps li.seen::before { animation: lit 5s 0.9s linear infinite; }
+  .steps li:nth-child(2).seen::before { animation-delay: 2.1s; }
+  .steps li:nth-child(3).seen::before { animation-delay: 3.2s; }
+  @keyframes lit { 0%, 16%, 100% { background-color: transparent; box-shadow: none; } 4% { background-color: rgba(44,161,240,0.25); box-shadow: 0 0 18px rgba(44,161,240,0.55); } }
+
+  /* A light travels around the closing call to action */
+  @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .card.cta::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; background: conic-gradient(from var(--turn), transparent 0 72%, var(--blue) 86%, var(--amber) 97%, transparent); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: turn 7s linear infinite; }
+  @keyframes turn { to { --turn: 360deg; } }
+
+  .picker.used .picker-panel, .used + .tab-panel, .used ~ .tab-panel { animation: panel 0.32s ease-out; }
+  @keyframes panel { from { opacity: 0; transform: translateX(14px); } }
+
+  .ways li::before { transform-origin: left; }
+  .ways li.seen::before { animation: run 0.9s calc(var(--i, 0) * 120ms + 250ms) ease-out backwards; }
+  @keyframes run { from { transform: scaleX(0); } }
+
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.28s ease, opacity 0.28s, content-visibility 0.28s allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; opacity: 1; }
+
   @supports (animation-timeline: view()) {
-    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-    @keyframes rise { from { opacity: 0.25; transform: translateY(18px); } }
+    @media (min-width: 861px) {
+      .story { view-timeline: --story block 50% 50%; }
+      .story::after { animation: fill linear both; animation-timeline: --story; animation-range: cover calc(50% / 5) cover calc(100% - 50% / 5); }
+      @keyframes fill { from { transform: scaleY(0); } }
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
