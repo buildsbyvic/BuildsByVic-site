@@ -235,7 +235,7 @@
 <section class="page-hero">
   <div class="container">
     <h1>Services and prices</h1>
-    <p class="lede">These are flat labor prices. If your PC needs a part, I tell you exactly which one to buy.</p>
+    <p class="lede">These are flat labor prices. Add up what you need on the repair ticket, then send it to me.</p>
     <div class="jump"><a href="#builds">Custom builds</a><a href="#repair">Diagnosis and repair</a><a href="#upgrades">Upgrades</a><a href="#cooling">Cooling and cleaning</a><a href="#parts">How parts work</a><a href="#policies">Policies</a></div>
   </div>
 </section>
@@ -265,75 +265,133 @@
 
 <section class="section-tight">
   <div class="container">
+    <div class="bench">
+      <div class="jobs">
     <div class="group" id="repair">
       <h2>Diagnosis and repair</h2>
       <div class="grid-2">
-        <a href="/book.html?service=diagnostic" class="card service">
-          <h3>PC diagnostic</h3>
+        <div class="card service" data-job="diagnostic" data-price="40" data-min="30" data-max="45">
+          <h3><a href="/book.html?service=diagnostic">PC diagnostic</a></h3>
           <p class="muted">Won't turn on, random crashes, weird noises: I find the cause, explain it, and give you a price. The $40 comes off the repair if you go ahead.</p>
           <div class="service-foot"><span class="price">$40</span> <span>30 to 45 min</span></div>
-        </a>
-        <a href="/book.html?service=windows" class="card service">
-          <h3>Windows install or reinstall</h3>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
+        <div class="card service" data-job="windows" data-price="80" data-min="60" data-max="120">
+          <h3><a href="/book.html?service=windows">Windows install or reinstall</a></h3>
           <p class="muted">Clean install and drivers, so your PC is fast and stable again. I can back up your files first if you need it.</p>
           <div class="service-foot"><span class="price">$80</span> <span>1 to 2 hours</span></div>
-        </a>
-        <a href="/book.html?service=virus" class="card service">
-          <h3>Virus and malware removal</h3>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
+        <div class="card service" data-job="virus" data-price="85" data-min="60" data-max="60">
+          <h3><a href="/book.html?service=virus">Virus and malware removal</a></h3>
           <p class="muted">A full sweep for malware, adware, and the junk slowing you down or putting your data at risk.</p>
           <div class="service-foot"><span class="price">$85</span> <span>About 1 hour</span></div>
-        </a>
-        <a href="/book.html?service=data" class="card service">
-          <h3>Data backup or transfer</h3>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
+        <div class="card service" data-job="data" data-price="60" data-min="30" data-max="60">
+          <h3><a href="/book.html?service=data">Data backup or transfer</a></h3>
           <p class="muted">Your files, photos, and settings moved to a new drive, a new PC, or an external backup.</p>
           <div class="service-foot"><span class="price">$60</span> <span>30 to 60 min</span></div>
-        </a>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
       </div>
     </div>
     <div class="group" id="upgrades">
       <h2>Upgrades and part swaps</h2>
-      <div class="grid-3">
-        <a href="/book.html?service=drive" class="card service">
-          <h3>SSD or hard drive install</h3>
+      <div class="grid-2">
+        <div class="card service" data-job="drive" data-price="55" data-min="30" data-max="45">
+          <h3><a href="/book.html?service=drive">SSD or hard drive install</a></h3>
           <p class="muted">New drive installed and set up, with your data moved over if you are replacing the old one.</p>
           <div class="service-foot"><span class="price">$55</span> <span>30 to 45 min</span></div>
-        </a>
-        <a href="/book.html?service=ram-gpu" class="card service">
-          <h3>RAM or graphics card install</h3>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
+        <div class="card service" data-job="ram-gpu" data-price="45" data-min="30" data-max="30">
+          <h3><a href="/book.html?service=ram-gpu">RAM or graphics card install</a></h3>
           <p class="muted">New memory or graphics card installed, seated properly, and tested before I call it done.</p>
           <div class="service-foot"><span class="price">$45</span> <span>About 30 min</span></div>
-        </a>
-        <a href="/book.html?service=psu" class="card service">
-          <h3>Power supply replacement</h3>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
+        <div class="card service" data-job="psu" data-price="60" data-min="60" data-max="60">
+          <h3><a href="/book.html?service=psu">Power supply replacement</a></h3>
           <p class="muted">Old unit out, new one in, and every power cable routed again. Then I check that it holds steady under load.</p>
           <div class="service-foot"><span class="price">$60</span> <span>About 1 hour</span></div>
-        </a>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
       </div>
     </div>
     <div class="group" id="cooling">
       <h2>Cooling and cleaning</h2>
       <div class="grid-2">
-        <a href="/book.html?service=cleaning" class="card service">
-          <h3>Dust cleaning and thermal paste</h3>
+        <div class="card service" data-job="cleaning" data-price="55" data-min="45" data-max="45">
+          <h3><a href="/book.html?service=cleaning">Dust cleaning and thermal paste</a></h3>
           <p class="muted">Full interior cleanout and fresh paste on your processor, to bring heat and fan noise back down. Graphics card repaste is $20 more.</p>
           <div class="service-foot"><span class="price">$55</span> <span>About 45 min</span></div>
-        </a>
-        <a href="/book.html?service=cooler" class="card service">
-          <h3>Air cooler install</h3>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
+        <div class="card service" data-job="cooler" data-price="60" data-min="45" data-max="45">
+          <h3><a href="/book.html?service=cooler">Air cooler install</a></h3>
           <p class="muted">Old cooler off, processor cleaned and repasted, new cooler on. Then I check your temperatures to make sure it is working.</p>
           <div class="service-foot"><span class="price">$60</span> <span>About 45 min</span></div>
-        </a>
-        <a href="/book.html?service=aio" class="card service">
-          <h3>Liquid cooler (AIO) install</h3>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
+        <div class="card service" data-job="aio" data-price="95" data-min="60" data-max="90">
+          <h3><a href="/book.html?service=aio">Liquid cooler (AIO) install</a></h3>
           <p class="muted">Radiator and pump mounted, cables managed, and fan and pump speeds tuned. Stress-tested before you get it back.</p>
           <div class="service-foot"><span class="price">$95</span> <span>1 to 1.5 hours</span></div>
-        </a>
-        <a href="/book.html?service=fans" class="card service">
-          <h3>Case fan install</h3>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
+        <div class="card service" data-job="fans" data-price="10" data-min="30" data-max="30">
+          <h3><a href="/book.html?service=fans">Case fan install</a></h3>
           <p class="muted">Fans mounted and wired, with RGB and control software set up.</p>
           <div class="service-foot"><span class="price">$10 per fan<small>or $25 for a 3-pack</small></span> <span>About 30 min</span></div>
-        </a>
+          <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
+        </div>
       </div>
+    </div>
+      </div>
+      <aside class="ticket" id="ticket" aria-label="Repair ticket" hidden>
+        <div class="paper">
+          <h2>Repair ticket</h2>
+          <p class="t-empty">Pick the jobs you need and the labor adds up here. Nothing is sent until you send it.</p>
+          <ul class="t-lines"></ul>
+          <div class="t-full" hidden>
+            <label class="t-where">Where should I do it?
+              <select>
+                <option value="drop" data-fee="0">You drop it off (free)</option>
+                <option value="near" data-fee="0">Your place, within 10 miles (free)</option>
+                <option value="far" data-fee="20">Your place, farther out (+$20)</option>
+              </select>
+              <small>Miles are counted from Town 'n' Country.</small>
+            </label>
+            <p class="t-tip" data-tip="data" hidden><span>If the files are only moving to that new drive, take the transfer off. The drive install already covers it.</span> <button type="button" data-drop="data">Take it off</button></p>
+            <p class="t-tip" data-tip="virus" hidden><span>A clean Windows install usually wipes out a virus too, so you may not need both.</span> <button type="button" data-drop="virus">Take it off</button></p>
+            <p class="t-total"><span>Total without parts</span> <strong aria-live="polite">$0</strong></p>
+            <div class="t-actions">
+              <a href="/book.html?ticket=1" class="btn btn-primary">Book a call about this</a>
+              <a href="sms:+18134443599" class="btn t-text">Text it to me</a>
+              <button type="button" class="btn t-copy" data-done="Copied">Copy it</button>
+            </div>
+            <p class="t-note"><span>Working time:</span> <span class="t-time"></span></p>
+            <p class="t-note">Parts aren't on here, because you buy those yourself at the store's price. I confirm everything with you before I start.</p>
+          </div>
+        </div>
+        <div hidden>
+          <span data-word="gpu">Repaste the graphics card too, $20</span>
+          <span data-word="credit">Comes off your bill if you go ahead with the repair</span>
+          <span data-word="remove">Remove</span>
+          <span data-word="fewer">One fan fewer</span>
+          <span data-word="more">One more fan</span>
+          <span data-word="fans">Number of fans</span>
+          <span data-word="hour">hour</span>
+          <span data-word="hours">hours</span>
+          <span data-word="to">to</span>
+          <span data-word="min">min</span>
+          <span data-word="hi">Hi Vic, here's my repair ticket:</span>
+          <span data-word="labor">Total without parts</span>
+          <span data-word="see">See ticket</span>
+          <span data-word="where">Where</span>
+        </div>
+      </aside>
     </div>
     <div class="card split" style="--cols:1fr auto; margin-top:40px">
       <div>
@@ -435,5 +493,6 @@
 <!-- /bar -->
 </div>
 <!-- /shared:footer -->
+<script src="/js/ticket.js" defer></script>
 </body>
 </html>

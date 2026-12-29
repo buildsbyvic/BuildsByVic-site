@@ -29,8 +29,13 @@
 (function () {
   var tabs = document.querySelector('.tabs');
   var picked = document.querySelector('[data-service="' + (new URLSearchParams(location.search).get('service') || '').replace(/[^a-z-]/g, '') + '"]');
-  if (picked) {
-    document.getElementById('picked-name').textContent = picked.textContent;
+  var topic = picked && picked.textContent;
+  // A repair ticket from the services page
+  if (/[?&]ticket=/.test(location.search)) {
+    try { topic = JSON.parse(sessionStorage.getItem('bbv-ticket')).text || topic; } catch (e) { /* no ticket saved */ }
+  }
+  if (topic) {
+    document.getElementById('picked-name').textContent = topic;
     document.getElementById('picked').hidden = false;
   }
 
@@ -39,7 +44,7 @@
     box.dataset.loaded = 'yes';
     var ns = box.id.replace('-', '');
     var config = { layout: 'month_view', theme: 'dark' };
-    if (picked && box.id === 'cal-service') config.notes = picked.textContent;
+    if (topic && box.id === 'cal-service') config.notes = topic;
     Cal('init', ns, { origin: 'https://cal.com' });
     Cal.ns[ns]('inline', { elementOrSelector: '#' + box.id, calLink: box.dataset.link, config: config });
     Cal.ns[ns]('ui', { theme: 'dark', styles: { branding: { brandColor: '#2CA1F0' } }, hideEventTypeDetails: false });

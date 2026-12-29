@@ -25,7 +25,7 @@ from urllib.parse import urljoin, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://buildsbyvic.com"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
-ATTRS = {"alt", "aria-label", "placeholder", "title", "data-sending", "data-text"}
+ATTRS = {"alt", "aria-label", "placeholder", "title", "data-sending", "data-text", "data-done"}
 NOINDEX = {"404.html", "thanks.html"}
 NO_SPANISH = {"404.html"}
 # Words that are the same in both languages, so they need no entry in es.json
