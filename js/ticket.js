@@ -114,6 +114,7 @@
     find('.t-empty').hidden = some;
     find('.t-full').hidden = !some;
     find('[data-tip="data"]').hidden = !(has('drive') && has('data'));
+    find('[data-tip="backup"]').hidden = !(has('windows') && !has('data'));
     find('[data-tip="virus"]').hidden = !(has('windows') && has('virus'));
     bar.hidden = !some;
     where.value = state.at;
