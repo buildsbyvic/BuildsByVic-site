@@ -87,7 +87,7 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Windows install or reinstall",
-     "description": "Clean install and drivers, so your PC is fast and stable again. It wipes the drive, so if you want your files saved first, a backup is $60 more."
+     "description": "Clean install and drivers, so your PC is fast and stable again. It wipes the drive, so if you want your files saved first, add a backup for $40."
     },
     "price": "80",
     "priceCurrency": "USD",
@@ -109,7 +109,7 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Data backup or transfer",
-     "description": "Your files, photos, and settings moved to a new drive, a new PC, or an external backup."
+     "description": "Your files, photos, and settings moved to a new drive, a new PC, or an external backup. It's $60 on its own, or $40 when I'm already doing another repair for you."
     },
     "price": "60",
     "priceCurrency": "USD",
@@ -120,7 +120,7 @@
     "itemOffered": {
      "@type": "Service",
      "name": "SSD or hard drive install",
-     "description": "New drive installed and set up, with your data moved over if you are replacing the old one."
+     "description": "New drive installed and set up. If it replaces your old one, I can move your files over for $40 more."
     },
     "price": "55",
     "priceCurrency": "USD",
@@ -278,7 +278,7 @@
         </div>
         <div class="card service" data-job="windows" data-price="80" data-min="60" data-max="120">
           <h3><a href="/book.html?service=windows">Windows install or reinstall</a></h3>
-          <p class="muted">Clean install and drivers, so your PC is fast and stable again. It wipes the drive, so if you want your files saved first, a backup is $60 more.</p>
+          <p class="muted">Clean install and drivers, so your PC is fast and stable again. It wipes the drive, so if you want your files saved first, add a backup for $40.</p>
           <div class="service-foot"><span class="price">$80</span> <span>1 to 2 hours</span></div>
           <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
         </div>
@@ -288,10 +288,10 @@
           <div class="service-foot"><span class="price">$85</span> <span>About 1 hour</span></div>
           <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
         </div>
-        <div class="card service" data-job="data" data-price="60" data-min="30" data-max="60">
+        <div class="card service" data-job="data" data-price="60" data-bundle="40" data-min="30" data-max="60">
           <h3><a href="/book.html?service=data">Data backup or transfer</a></h3>
-          <p class="muted">Your files, photos, and settings moved to a new drive, a new PC, or an external backup.</p>
-          <div class="service-foot"><span class="price">$60</span> <span>30 to 60 min</span></div>
+          <p class="muted">Your files, photos, and settings moved to a new drive, a new PC, or an external backup. It's $60 on its own, or $40 when I'm already doing another repair for you.</p>
+          <div class="service-foot"><span class="price">$60<small>or $40 with another repair</small></span> <span>30 to 60 min</span></div>
           <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
         </div>
       </div>
@@ -301,7 +301,7 @@
       <div class="grid-2">
         <div class="card service" data-job="drive" data-price="55" data-min="30" data-max="45">
           <h3><a href="/book.html?service=drive">SSD or hard drive install</a></h3>
-          <p class="muted">New drive installed and set up, with your data moved over if you are replacing the old one.</p>
+          <p class="muted">New drive installed and set up. If it replaces your old one, I can move your files over for $40 more.</p>
           <div class="service-foot"><span class="price">$55</span> <span>30 to 45 min</span></div>
           <button type="button" class="add" aria-pressed="false" hidden><span class="off">Add to ticket</span><span class="on">On your ticket</span></button>
         </div>
@@ -363,8 +363,8 @@
               </select>
               <small>Miles are counted from Town 'n' Country.</small>
             </label>
-            <p class="t-tip" data-tip="data" hidden><span>If the files are only moving to that new drive, take the transfer off. The drive install already covers it.</span> <button type="button" data-drop="data">Take it off</button></p>
-            <p class="t-tip" data-tip="backup" hidden><span>A clean install wipes the drive. Want your files saved first? A backup is $60.</span> <button type="button" data-drop="data">Add it</button></p>
+            <p class="t-tip" data-tip="data" hidden><span>Keeping what's on your old drive? Moving it to the new one is $40 with this job.</span> <button type="button" data-drop="data">Add it</button></p>
+            <p class="t-tip" data-tip="backup" hidden><span>A clean install wipes the drive. Want your files saved first? A backup is $40 with this job.</span> <button type="button" data-drop="data">Add it</button></p>
             <p class="t-tip" data-tip="virus" hidden><span>A clean Windows install usually wipes out a virus too, so you may not need both.</span> <button type="button" data-drop="virus">Take it off</button></p>
             <p class="t-total"><span>Total without parts</span> <strong aria-live="polite">$0</strong></p>
             <div class="t-actions">
@@ -379,6 +379,7 @@
         <div hidden>
           <span data-word="gpu">Repaste the graphics card too, $20</span>
           <span data-word="credit">Comes off your bill if you go ahead with the repair</span>
+          <span data-word="bundle">Bundle price. It's $60 on its own</span>
           <span data-word="remove">Remove</span>
           <span data-word="fewer">One fan fewer</span>
           <span data-word="more">One more fan</span>

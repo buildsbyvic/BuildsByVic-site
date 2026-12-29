@@ -17,7 +17,7 @@
   document.querySelectorAll('[data-job]').forEach(function (card) {
     var link = card.querySelector('h3 a');
     jobs[card.dataset.job] = {
-      card: card, name: link.textContent, price: +card.dataset.price,
+      card: card, name: link.textContent, price: +card.dataset.price, bundle: +card.dataset.bundle,
       min: +card.dataset.min, max: +card.dataset.max, button: card.querySelector('.add')
     };
     link.replaceWith(link.textContent);
@@ -35,7 +35,13 @@
   } catch (e) { /* nothing saved, or storage is off */ }
 
   // A single fan is $10 and every full set of three is $25
+  // Files cost less to move or save when there's another repair on the ticket
+  // (a fan on its own doesn't count, or adding one would lower the total)
+  function bundled(id) {
+    return jobs[id].bundle && state.on.some(function (o) { return o !== id && o !== 'fans'; });
+  }
   function price(id) {
+    if (bundled(id)) return jobs[id].bundle;
     if (id === 'fans') return Math.floor(state.fans / 3) * 25 + (state.fans % 3) * 10;
     return jobs[id].price + (id === 'cleaning' && state.gpu ? 20 : 0);
   }
@@ -65,6 +71,7 @@
     li.append(el('span', {}, label(id)), el('span', {}, '$' + price(id)));
     li.append(el('button', { type: 'button', 'class': 'x', 'data-drop': id, 'aria-label': word('remove') + ': ' + jobs[id].name }, '\u00d7'));
     if (id === 'diagnostic') li.append(el('small', {}, word('credit')));
+    if (bundled(id)) li.append(el('small', {}, word('bundle')));
     if (id === 'cleaning') {
       var box = el('input', { type: 'checkbox', id: 't-gpu' });
       box.checked = state.gpu;
@@ -113,8 +120,8 @@
     lines.replaceChildren.apply(lines, state.on.map(function (id) { return line(id, id === fresh); }));
     find('.t-empty').hidden = some;
     find('.t-full').hidden = !some;
-    find('[data-tip="data"]').hidden = !(has('drive') && has('data'));
-    find('[data-tip="backup"]').hidden = !(has('windows') && !has('data'));
+    find('[data-tip="data"]').hidden = !(has('drive') && !has('data'));
+    find('[data-tip="backup"]').hidden = !(has('windows') && !has('data') && !has('drive'));
     find('[data-tip="virus"]').hidden = !(has('windows') && has('virus'));
     bar.hidden = !some;
     where.value = state.at;

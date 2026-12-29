@@ -87,7 +87,7 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Instalar o reinstalar Windows",
-     "description": "Instalación limpia con sus drivers para que tu PC vuelva a estar rápida y estable. Borra todo el disco, así que si quieres guardar tus archivos primero, la copia cuesta $60 más."
+     "description": "Instalación limpia con sus drivers para que tu PC vuelva a estar rápida y estable. Borra todo el disco, así que si quieres guardar tus archivos primero, agrega una copia por $40."
     },
     "price": "80",
     "priceCurrency": "USD",
@@ -109,7 +109,7 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Respaldo o traspaso de datos",
-     "description": "Tus archivos, fotos y configuraciones pasan a un disco nuevo, a otra PC o a un disco externo."
+     "description": "Tus archivos, fotos y configuraciones pasan a un disco nuevo, a otra PC o a un disco externo. Cuesta $60 por sí solo, o $40 si ya te estoy haciendo otra reparación."
     },
     "price": "60",
     "priceCurrency": "USD",
@@ -120,7 +120,7 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Instalar SSD o disco duro",
-     "description": "Te instalo y configuro el disco nuevo, y te paso toda tu información si estás reemplazando el viejo."
+     "description": "Te instalo y configuro el disco nuevo. Si reemplaza al viejo, te paso los archivos por $40 más."
     },
     "price": "55",
     "priceCurrency": "USD",
@@ -278,7 +278,7 @@
         </div>
         <div class="card service" data-job="windows" data-price="80" data-min="60" data-max="120">
           <h3><a href="/es/book.html?service=windows">Instalar o reinstalar Windows</a></h3>
-          <p class="muted">Instalación limpia con sus drivers para que tu PC vuelva a estar rápida y estable. Borra todo el disco, así que si quieres guardar tus archivos primero, la copia cuesta $60 más.</p>
+          <p class="muted">Instalación limpia con sus drivers para que tu PC vuelva a estar rápida y estable. Borra todo el disco, así que si quieres guardar tus archivos primero, agrega una copia por $40.</p>
           <div class="service-foot"><span class="price">$80</span> <span>1 a 2 horas</span></div>
           <button type="button" class="add" aria-pressed="false" hidden><span class="off">Agregar al ticket</span><span class="on">En tu ticket</span></button>
         </div>
@@ -288,10 +288,10 @@
           <div class="service-foot"><span class="price">$85</span> <span>Más o menos 1 hora</span></div>
           <button type="button" class="add" aria-pressed="false" hidden><span class="off">Agregar al ticket</span><span class="on">En tu ticket</span></button>
         </div>
-        <div class="card service" data-job="data" data-price="60" data-min="30" data-max="60">
+        <div class="card service" data-job="data" data-price="60" data-bundle="40" data-min="30" data-max="60">
           <h3><a href="/es/book.html?service=data">Respaldo o traspaso de datos</a></h3>
-          <p class="muted">Tus archivos, fotos y configuraciones pasan a un disco nuevo, a otra PC o a un disco externo.</p>
-          <div class="service-foot"><span class="price">$60</span> <span>30 a 60 min</span></div>
+          <p class="muted">Tus archivos, fotos y configuraciones pasan a un disco nuevo, a otra PC o a un disco externo. Cuesta $60 por sí solo, o $40 si ya te estoy haciendo otra reparación.</p>
+          <div class="service-foot"><span class="price">$60<small>o $40 con otra reparación</small></span> <span>30 a 60 min</span></div>
           <button type="button" class="add" aria-pressed="false" hidden><span class="off">Agregar al ticket</span><span class="on">En tu ticket</span></button>
         </div>
       </div>
@@ -301,7 +301,7 @@
       <div class="grid-2">
         <div class="card service" data-job="drive" data-price="55" data-min="30" data-max="45">
           <h3><a href="/es/book.html?service=drive">Instalar SSD o disco duro</a></h3>
-          <p class="muted">Te instalo y configuro el disco nuevo, y te paso toda tu información si estás reemplazando el viejo.</p>
+          <p class="muted">Te instalo y configuro el disco nuevo. Si reemplaza al viejo, te paso los archivos por $40 más.</p>
           <div class="service-foot"><span class="price">$55</span> <span>30 a 45 min</span></div>
           <button type="button" class="add" aria-pressed="false" hidden><span class="off">Agregar al ticket</span><span class="on">En tu ticket</span></button>
         </div>
@@ -363,8 +363,8 @@
               </select>
               <small>Las millas se cuentan desde Town 'n' Country.</small>
             </label>
-            <p class="t-tip" data-tip="data" hidden><span>Si los archivos solo van a pasar a ese disco nuevo, quita la transferencia. La instalación del disco ya la incluye.</span> <button type="button" data-drop="data">Quitar</button></p>
-            <p class="t-tip" data-tip="backup" hidden><span>Una instalación limpia borra todo el disco. ¿Quieres guardar tus archivos primero? La copia cuesta $60.</span> <button type="button" data-drop="data">Agregar</button></p>
+            <p class="t-tip" data-tip="data" hidden><span>¿Quieres conservar lo que tienes en el disco viejo? Pasarlo al nuevo cuesta $40 con este trabajo.</span> <button type="button" data-drop="data">Agregar</button></p>
+            <p class="t-tip" data-tip="backup" hidden><span>Una instalación limpia borra todo el disco. ¿Quieres guardar tus archivos primero? La copia cuesta $40 con este trabajo.</span> <button type="button" data-drop="data">Agregar</button></p>
             <p class="t-tip" data-tip="virus" hidden><span>Una instalación limpia de Windows normalmente también elimina el virus, así que quizás no necesites las dos.</span> <button type="button" data-drop="virus">Quitar</button></p>
             <p class="t-total"><span>Total sin piezas</span> <strong aria-live="polite">$0</strong></p>
             <div class="t-actions">
@@ -379,6 +379,7 @@
         <div hidden>
           <span data-word="gpu">Cambiar también la pasta de la tarjeta gráfica, $20</span>
           <span data-word="credit">Se descuentan de la cuenta si decides hacer el arreglo</span>
+          <span data-word="bundle">Precio combinado. Por sí solo cuesta $60</span>
           <span data-word="remove">Quitar</span>
           <span data-word="fewer">Un ventilador menos</span>
           <span data-word="more">Un ventilador más</span>
