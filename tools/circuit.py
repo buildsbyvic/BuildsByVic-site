@@ -3,10 +3,12 @@
 
     python3 tools/circuit.py
 
-Writes assets/img/decor/circuit-left.svg and circuit-right.svg. Each tile
+Writes circuit-left.svg, circuit-right.svg and circuit-routes.json (the paths
+the light pulses in js/circuit.js follow) to assets/img/decor/. Each tile
 joins its own top edge, so it repeats down a page with no visible seam.
 Change the numbers in SIDES for a different layout. Not part of `site.py build`.
 """
+import json
 import math
 import random
 from pathlib import Path
@@ -194,14 +196,28 @@ class Board:
 """
 
 
+def routes(board):
+    """Traces long enough for a light pulse, as flat [x, y, x, y, ...] lists."""
+    ends = {p for p, _ in board.pads}
+    out = []
+    for p, _ in board.traces:
+        length = sum(math.dist(a, b) for a, b in zip(p, p[1:]))
+        if length > 110 and p[-1] in ends:
+            out.append([round(v) if v == int(v) else round(v, 1) for q in p for v in q])
+    return out
+
+
 def main():
+    paths = {}
     for side, seed in SIDES.items():
         b = Board(seed)
         b.chip(58, 420 if side == "left" else 1060, 5)
         b.fill()
         art = b.svg()
         (OUT / f"circuit-{side}.svg").write_text(art)
+        paths[side] = routes(b)
         print(side, len(b.traces), "traces", len(art)//1024, "KB")
+    (OUT / "circuit-routes.json").write_text(json.dumps(paths, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":

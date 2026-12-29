@@ -372,6 +372,10 @@ td.price { color: var(--amber); font-size: 1rem; white-space: nowrap; }
   }
   main::before { left: 0; }
   main::after { right: 0; transform: scaleX(-1); background-image: url('../assets/img/decor/circuit-right.svg'); }
+  /* Light pulses, added by js/circuit.js */
+  .pulses { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 1; pointer-events: none; }
+  .pulses.right { left: auto; right: 0; transform: scaleX(-1); }
+  .pulses i { position: absolute; top: -9px; left: -9px; width: 18px; height: 18px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #BFE3FF 0 1.6px, rgba(44, 161, 240, 0.55) 2.6px, rgba(44, 161, 240, 0) 9px); }
 }
 
 /* Cards ease in as they scroll into view, in browsers that can do it without scripts */

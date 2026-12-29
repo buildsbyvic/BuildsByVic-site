@@ -103,4 +103,12 @@
     if (/^(tel|sms|mailto):/.test(href)) track('contact_click', href.split(':')[0]);
     else if (/\/book\.html/.test(href)) track('book_click', location.pathname);
   });
+
+  // Light pulses on the circuit art: wide screens only, never with reduced motion
+  var wide = window.matchMedia('(min-width: 1680px) and (prefers-reduced-motion: no-preference)');
+  function pulses() {
+    if (wide.matches && document.querySelector('main')) import('/js/circuit.js').catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(pulses, 1500); });
+  wide.addEventListener('change', pulses);
 })();
