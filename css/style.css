@@ -230,6 +230,10 @@ a.card:hover { border-color: var(--blue); background: var(--surface-hi); }
 .paper h2 { font-size: 1.35rem; padding-bottom: 14px; border-bottom: 2px dashed #AEB8C5; }
 .t-empty { margin-top: 16px; color: #45505F; }
 .t-lines li { display: grid; grid-template-columns: 1fr auto 28px; gap: 2px 10px; align-items: start; padding: 11px 0; border-bottom: 1px dashed #C3CBD6; }
+.t-cost { text-align: right; }
+.t-cost > * { display: block; }
+.t-cost s { color: #45505F; text-decoration: line-through 2px #D3232F; }
+.t-cost s + span { font-weight: 700; }
 .t-lines small, .t-lines label, .t-fans { grid-column: 1 / -1; font-size: 0.8rem; color: #45505F; }
 .t-lines label { display: flex; gap: 8px; align-items: center; padding: 6px 0; cursor: pointer; }
 .t-lines input { width: 18px; height: 18px; accent-color: #0B6FAE; }

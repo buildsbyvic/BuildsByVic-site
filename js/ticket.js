@@ -68,7 +68,10 @@
   }
   function line(id, fresh) {
     var li = el('li', fresh ? { 'class': 'new' } : {});
-    li.append(el('span', {}, label(id)), el('span', {}, '$' + price(id)));
+    var cost = el('span', { 'class': 't-cost' });
+    if (bundled(id)) cost.append(el('s', {}, '$' + jobs[id].price), ' ');
+    cost.append(el('span', {}, '$' + price(id)));
+    li.append(el('span', {}, label(id)), cost);
     li.append(el('button', { type: 'button', 'class': 'x', 'data-drop': id, 'aria-label': word('remove') + ': ' + jobs[id].name }, '\u00d7'));
     if (id === 'diagnostic') li.append(el('small', {}, word('credit')));
     if (bundled(id)) li.append(el('small', {}, word('bundle')));
