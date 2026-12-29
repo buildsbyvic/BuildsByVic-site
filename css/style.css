@@ -362,11 +362,16 @@ td.price { color: var(--amber); font-size: 1rem; white-space: nowrap; }
 }
 
 /* ---------- Circuit traces in the side margins of very wide screens ---------- */
-@media (min-width: 1900px) {
-  main { position: relative; overflow: clip; --pcb: clamp(340px, calc((100vw - 1140px) / 2 - 40px), 900px); }
-  main::before, main::after { content: ""; position: absolute; top: 0; bottom: 0; width: var(--pcb); background-size: var(--pcb) calc(var(--pcb) * 3); background-repeat: repeat-y; opacity: 0.28; pointer-events: none; }
-  main::before { left: -40px; background-image: url('../assets/img/decor/pcb-trace-left.webp'); }
-  main::after { right: -40px; background-image: url('../assets/img/decor/pcb-trace-right.webp'); background-position: right top; }
+@media (min-width: 1680px) {
+  main { position: relative; overflow: clip; }
+  main::before, main::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: calc((100% - 1140px) / 2 - 12px);
+    background: url('../assets/img/decor/circuit-left.svg') 0 0 / 640px 1800px repeat-y;
+    -webkit-mask-image: linear-gradient(to right, #000 45%, transparent); mask-image: linear-gradient(to right, #000 45%, transparent);
+    opacity: 0.45; pointer-events: none; z-index: 1;
+  }
+  main::before { left: 0; }
+  main::after { right: 0; transform: scaleX(-1); background-image: url('../assets/img/decor/circuit-right.svg'); }
 }
 
 /* Cards ease in as they scroll into view, in browsers that can do it without scripts */
