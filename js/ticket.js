@@ -130,8 +130,10 @@
     where.value = state.at;
     var place = where.selectedOptions[0];
     var labor = state.on.reduce(function (n, id) { return n + price(id); }, 0);
-    // Small jobs at the client's place are topped up to the on-site minimum
-    var extra = state.at === 'drop' ? 0 : Math.max(0, +where.dataset.min - labor);
+    // Small repairs at the client's place are topped up to the on-site minimum.
+    // A diagnostic by itself isn't: that stays $40 if they decline the repair.
+    var repair = state.on.some(function (id) { return id !== 'diagnostic'; });
+    var extra = state.at === 'drop' || !repair ? 0 : Math.max(0, +where.dataset.min - labor);
     var sum = labor + extra + +place.dataset.fee;
     find('.t-min').hidden = !extra;
     find('.t-min b').textContent = '$' + extra;
