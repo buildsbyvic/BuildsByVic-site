@@ -129,11 +129,17 @@
     bar.hidden = !some;
     where.value = state.at;
     var place = where.selectedOptions[0];
-    var sum = state.on.reduce(function (n, id) { return n + price(id); }, +place.dataset.fee);
+    var labor = state.on.reduce(function (n, id) { return n + price(id); }, 0);
+    // Small jobs at the client's place are topped up to the on-site minimum
+    var extra = state.at === 'drop' ? 0 : Math.max(0, +where.dataset.min - labor);
+    var sum = labor + extra + +place.dataset.fee;
+    find('.t-min').hidden = !extra;
+    find('.t-min b').textContent = '$' + extra;
     count(some ? sum : 0);
     if (some) find('.t-time').textContent = time();
 
     var text = state.on.map(function (id) { return label(id) + ' $' + price(id); });
+    if (extra && some) text.push(word('minimum') + ' +$' + extra);
     var short = some ? text.join(', ') + '. ' + word('labor') + ': $' + sum + '. ' + word('where') + ': ' + place.textContent : '';
     ticket.dataset.text = word('hi') + '\n' + text.join('\n') + '\n' + word('where') + ': ' + place.textContent + '\n' + word('labor') + ': $' + sum;
     find('.t-text').href = 'sms:+18134443599?&body=' + encodeURIComponent(ticket.dataset.text);

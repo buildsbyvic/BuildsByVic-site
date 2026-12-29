@@ -247,6 +247,8 @@ a.card:hover { border-color: var(--blue); background: var(--surface-hi); }
 .t-where small { display: block; margin-top: 6px; color: #45505F; font: 400 0.8rem var(--font-body); }
 .t-tip { margin-top: 14px; padding: 12px; border-radius: 6px; background: #FFE3CF; color: #5A2A08; font-family: var(--font-body); font-size: 0.9rem; }
 .t-tip button { padding: 4px 0; border: 0; background: none; color: #5A2A08; font: 600 0.9rem var(--font-body); text-decoration: underline; text-underline-offset: 3px; }
+.t-min { margin-top: 14px; color: #45505F; font-family: var(--font-body); font-size: 0.9rem; }
+.t-min b { color: #1B2430; }
 .t-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; padding-top: 14px; border-top: 2px dashed #AEB8C5; font-weight: 600; font-size: 1rem; }
 .t-total strong { font-size: 2.3rem; line-height: 1; letter-spacing: -0.03em; }
 .t-note { margin-top: 12px; color: #45505F; font-family: var(--font-body); font-size: 0.87rem; }
