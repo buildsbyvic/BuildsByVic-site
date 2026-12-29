@@ -127,6 +127,7 @@ h3 { font-size: 1.2rem; }
   .nav-cta .btn { padding: 11px 13px; font-size: 0.86rem; }
 }
 @media (max-width: 380px) { .nav-cta .btn-primary { display: none; } }
+@media (max-width: 480px) { html[lang="es"] .nav-cta .btn-primary { display: none; } }
 
 /* ---------- Layout ---------- */
 .section { padding: 84px 0; }
