@@ -1,6 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Gaming PC Portfolio, Tampa FL | BuildsByVic</title>
+<meta name="description" content="Photos of real gaming PCs built for clients in Tampa, from quiet white towers to full RGB showpieces. See the work, then plan your own build for free.">
+<!-- shared:head -->
+<link rel="canonical" href="https://buildsbyvic.com/portfolio.html">
+<link rel="alternate" hreflang="en" href="https://buildsbyvic.com/portfolio.html">
+<link rel="alternate" hreflang="es" href="https://buildsbyvic.com/es/portfolio.html">
+<link rel="alternate" hreflang="x-default" href="https://buildsbyvic.com/portfolio.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="BuildsByVic">
+<meta property="og:url" content="https://buildsbyvic.com/portfolio.html">
+<meta property="og:title" content="Custom Gaming PC Portfolio, Tampa FL | BuildsByVic">
+<meta property="og:description" content="Photos of real gaming PCs built for clients in Tampa, from quiet white towers to full RGB showpieces. See the work, then plan your own build for free.">
+<meta property="og:image" content="https://buildsbyvic.com/assets/img/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="theme-color" content="#0A0D12">
+<link rel="icon" type="image/png" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/main.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-13G6WN4VFG"></script>
 <script>
@@ -11,448 +38,195 @@
 </script>
 <!-- Umami analytics -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="473ae293-5917-48ef-b0ee-330e7e3a5105"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio — BuildsByVic</title>
-<meta name="description" content="Recent client builds and the styles I can create — from stealthy mini-ITX to full RGB showpieces.">
-<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
-<link rel="stylesheet" href="css/style.css">
-<style>
-  .portfolio-tabs {
-    display: flex;
-    gap: 8px;
-    margin-top: 24px;
-    border-bottom: 1px solid var(--border);
+<!-- /shared:head -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://buildsbyvic.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Portfolio",
+   "item": "https://buildsbyvic.com/portfolio.html"
   }
-  .portfolio-tab {
-    padding: 14px 4px;
-    margin-right: 28px;
-    color: var(--slate);
-    font-weight: 600;
-    font-size: 0.98rem;
-    border-bottom: 2px solid transparent;
-    cursor: pointer;
-    background: none;
-    border-top: none; border-left: none; border-right: none;
-  }
-  .portfolio-tab.active { color: var(--white); border-bottom-color: var(--blue); }
-  .portfolio-panel { display: none; }
-  .portfolio-panel.active { display: block; }
-  .setup-card { aspect-ratio: 4 / 3; }
-  .setup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  @media (max-width: 720px) {
-    .setup-grid { grid-template-columns: 1fr; }
-  }
-</style>
-<link rel="canonical" href="https://buildsbyvic.com/portfolio.html">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://buildsbyvic.com/portfolio.html">
-<meta property="og:title" content="Portfolio — BuildsByVic">
-<meta property="og:description" content="Recent client builds and the styles I can create — from stealthy mini-ITX to full RGB showpieces.">
-<meta property="og:image" content="https://buildsbyvic.com/assets/img/og/og-default.jpg">
-<meta property="og:site_name" content="BuildsByVic">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Portfolio — BuildsByVic">
-<meta name="twitter:description" content="Recent client builds and the styles I can create — from stealthy mini-ITX to full RGB showpieces.">
-<meta name="twitter:image" content="https://buildsbyvic.com/assets/img/og/og-default.jpg">
+ ]
+}
+</script>
 </head>
 <body>
+<!-- shared:header -->
+<a class="skip" href="#main">Skip to content</a>
 <div class="zoom-wrap">
-
-<nav class="nav">
+<header class="nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><img src="assets/img/logo.webp" alt="BuildsByVic"></a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="portfolio.html" class="active">Portfolio</a>
-      <a href="about.html">About</a>
-      <a href="track.html">Track Repair</a>
-      <a href="contact.html">Contact</a>
-      <a href="before-you-book.html">Before You Book</a>
-    </div>
+    <a href="/" class="nav-logo"><img src="/assets/img/logo.svg" alt="BuildsByVic home" width="611" height="160"></a>
+    <nav class="nav-links" id="site-menu" aria-label="Main">
+      <a href="/services.html">Services</a>
+      <a href="/portfolio.html" aria-current="page">Portfolio</a>
+      <a href="/about.html">About</a>
+      <a href="/before-you-book.html">FAQ</a>
+      <a href="/guides/">Guides</a>
+      <a href="/track.html">Track repair</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
     <div class="nav-cta">
-      <a href="tel:8134443599" class="btn btn-secondary">(813) 444-3599</a>
-      <a href="book.html" class="btn btn-primary">Book Now</a>
+      <a href="tel:+18134443599" class="btn btn-secondary nav-phone">(813) 444-3599</a>
+      <a href="/es/portfolio.html" class="lang-toggle" data-lang-link hreflang="es" lang="es" data-no-i18n>Español</a>
+      <a href="/book.html" class="btn btn-primary">Book a call</a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
     </div>
-    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
   </div>
-  <div class="mobile-menu">
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="portfolio.html" class="active">Portfolio</a>
-    <a href="about.html">About</a>
-    <a href="track.html">Track Repair</a>
-    <a href="contact.html">Contact</a>
-    <a href="before-you-book.html">Before You Book</a>
-  </div>
-</nav>
-
-<div class="pcb-decor-wrap">
-  <div class="pcb-decor-strip pcb-decor-strip-left"></div>
-  <div class="pcb-decor-strip pcb-decor-strip-right"></div>
-
+</header>
+<!-- /shared:header -->
+<main id="main">
 <section class="page-hero">
-  <div class="container reveal in">
-    <div class="eyebrow">Portfolio</div>
-    <h1 style="font-size:clamp(2rem,4vw,2.8rem);">Builds &amp; the people<br>who inspired them.</h1>
-    <p class="lede" style="margin-top:16px;">A growing collection of real client builds — every rig gets its own name to match its personality. Client identities stay private; the work speaks for itself.</p>
-  </div>
-</section>
-
-<!-- REAL BUILD -->
-<section class="section">
   <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">My own build</div>
-      <h2>Actual BuildsByVic work</h2>
-    </div>
-    <div class="reveal" style="position:relative; max-width:600px;">
-      <img src="assets/img/hero-build.webp" alt="Personal gaming PC build by Vic, blue RGB theme with branded AIO display" style="border-radius:14px; border:1px solid var(--border);">
-      <div class="card" style="position:absolute; bottom:-24px; left:24px; right:24px; padding:18px 22px; display:flex; gap:24px; flex-wrap:wrap; background:rgba(19,25,34,0.92); backdrop-filter:blur(8px);">
-        <div>
-          <div style="color:var(--slate-dim); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em;">Theme</div>
-          <div class="mono" style="font-size:0.9rem; margin-top:2px;">Blue / white</div>
-        </div>
-        <div>
-          <div style="color:var(--slate-dim); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em;">Focus</div>
-          <div class="mono" style="font-size:0.9rem; margin-top:2px;">Cable management</div>
-        </div>
-        <div>
-          <div style="color:var(--slate-dim); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em;">Cooling</div>
-          <div class="mono" style="font-size:0.9rem; margin-top:2px;">AIO liquid</div>
-        </div>
-      </div>
-    </div>
+    <h1>Every build gets its own name</h1>
+    <p class="lede">Real client PCs, named for how they look. Client names stay private. Tap any photo to see it full size.</p>
   </div>
 </section>
-
-<div style="height:40px;"></div>
-
-<svg class="trace-divider" viewBox="0 0 1140 40" preserveAspectRatio="none">
-  <path d="M0,20 L420,20 L450,8 L690,8 L720,20 L1140,20"></path>
-  <circle cx="450" cy="8" r="4"></circle>
-  <circle cx="720" cy="20" r="4"></circle>
-</svg>
-
-<!-- CLIENT BUILDS GRID -->
-<section class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Client builds</div>
-      <h2>Every build gets its own name.</h2>
-      <p class="lede" style="margin-top:12px;">Named for what they actually look like, not who they belong to. Want yours featured? Just say the word once your build is done.</p>
-    </div>
-
-    <div class="portfolio-tabs">
-      <button class="portfolio-tab active" data-tab="builds">Builds</button>
-      <button class="portfolio-tab" data-tab="setups">Setups</button>
-    </div>
-
-    <div class="portfolio-panel active" id="panel-builds">
-    <div class="portfolio-grid">
-      <div class="portfolio-card reveal" id="rayo">
-        <img src="assets/img/portfolio/lucas.webp" alt="Pink and purple ATX build with custom figurine, nicknamed Rayo">
-        <div class="portfolio-card-info">
-          <h3>Rayo</h3>
-          <p>Pink &amp; purple ATX, McQueen edition</p>
-        </div>
-      </div>
-      <div class="portfolio-card reveal">
-        <img src="assets/img/portfolio/random.webp" alt="Black ATX open-panel build with full RGB spectrum lighting, nicknamed Prism">
-        <div class="portfolio-card-info">
-          <h3>Prism</h3>
-          <p>Black ATX, full RGB spectrum</p>
-        </div>
-      </div>
-      <div class="portfolio-card reveal">
-        <img src="assets/img/portfolio/maikol.webp" alt="Black tower build with violet RGB theme, nicknamed Amethyst">
-        <div class="portfolio-card-info">
-          <h3>Amethyst</h3>
-          <p>Black tower, violet theme</p>
-        </div>
-      </div>
-      <div class="portfolio-card reveal" id="tidal">
-        <img src="assets/img/portfolio/sophia.webp" alt="White and black build with teal accent lighting, nicknamed Tidal">
-        <div class="portfolio-card-info">
-          <h3>Tidal</h3>
-          <p>White/black, teal accents</p>
-        </div>
-      </div>
-      <div class="portfolio-card reveal">
-        <img src="assets/img/portfolio/zac.webp" alt="White tower build with ice-blue lighting theme, nicknamed Glacier">
-        <div class="portfolio-card-info">
-          <h3>Glacier</h3>
-          <p>White tower, ice-blue theme</p>
-        </div>
-      </div>
-      <div class="portfolio-card reveal">
-        <img src="assets/img/portfolio/alain.webp" alt="White tower build with teal and blue loop lighting, nicknamed Arctic Bloom">
-        <div class="portfolio-card-info">
-          <h3>Arctic Bloom</h3>
-          <p>White tower, teal/blue loop</p>
-        </div>
-      </div>
-      <div class="portfolio-card reveal" id="midnight">
-        <img src="assets/img/portfolio/alberto.webp" alt="Black tower build with deep blue glow, nicknamed Midnight">
-        <div class="portfolio-card-info">
-          <h3>Midnight</h3>
-          <p>Black tower, deep blue glow</p>
-        </div>
-      </div>
-      <div class="portfolio-card reveal">
-        <img src="assets/img/portfolio/james.webp" alt="Black and blue build with lucky cat figurine, nicknamed Fortune">
-        <div class="portfolio-card-info">
-          <h3>Fortune</h3>
-          <p>Black/blue, lucky cat build</p>
-        </div>
-      </div>
-      <div class="portfolio-card reveal" id="ember">
-        <img src="assets/img/portfolio/jp.webp" alt="Black tower build with red theme, nicknamed Ember">
-        <div class="portfolio-card-info">
-          <h3>Ember</h3>
-          <p>Black tower, red theme</p>
-        </div>
-      </div>
-    </div>
-    </div>
-
-    <div class="portfolio-panel" id="panel-setups">
-      <div class="setup-grid">
-        <div class="portfolio-card setup-card reveal">
-          <img src="assets/img/bio/bio-6-today.webp" alt="Vic's current desk setup with white BuildsByVic-branded PC case">
-          <div class="portfolio-card-info">
-            <h3>My Setup</h3>
-            <p>BuildsByVic HQ</p>
-          </div>
-        </div>
-        <div class="portfolio-card setup-card reveal">
-          <img src="assets/img/portfolio/brothers-setup.webp" alt="Four-monitor L-shaped desk setup with RGB PC case">
-          <div class="portfolio-card-info">
-            <h3>The Quad</h3>
-            <p>4-monitor L-shaped Trading/Gaming station</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<svg class="trace-divider" viewBox="0 0 1140 40" preserveAspectRatio="none" style="margin-top:20px;">
-  <path d="M0,20 L500,20 L530,32 L610,32 L640,20 L1140,20"></path>
-  <circle cx="530" cy="32" r="4"></circle>
-  <circle cx="640" cy="20" r="4"></circle>
-</svg>
-
-<div style="height:40px;"></div>
 
 <section class="section-tight">
   <div class="container">
-    <div class="card reveal" style="padding:48px; text-align:center;">
-      <h2 style="font-size:1.6rem;">Want your build featured here?</h2>
-      <p class="lede" style="margin:14px auto 0; text-align:center;">Book a custom build and I'll photograph the finished result — with your OK — and give it a name of its own.</p>
-      <a href="book.html#custom-build" class="btn btn-primary" style="margin-top:24px;">Start a Custom Build</a>
+    <h2 class="sr">Client builds</h2>
+    <div class="gallery">
+      <button class="shot" id="rayo" type="button" data-full="/assets/img/portfolio/rayo.webp">
+        <img src="/assets/img/portfolio/rayo-600.webp" srcset="/assets/img/portfolio/rayo-600.webp 600w, /assets/img/portfolio/rayo.webp 900w" sizes="(max-width: 860px) 50vw, 480px" alt="Pink and purple ATX build with custom figurine, nicknamed Rayo" width="900" height="1200" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>Rayo</strong> <span>Pink &amp; purple ATX, McQueen edition</span></span>
+      </button>
+      <button class="shot" id="prism" type="button" data-full="/assets/img/portfolio/prism.webp">
+        <img src="/assets/img/portfolio/prism-600.webp" srcset="/assets/img/portfolio/prism-600.webp 600w, /assets/img/portfolio/prism.webp 900w" sizes="(max-width: 860px) 50vw, 480px" alt="Black ATX open-panel build with full RGB spectrum lighting, nicknamed Prism" width="900" height="1200" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>Prism</strong> <span>Black ATX, full RGB spectrum</span></span>
+      </button>
+      <button class="shot" id="amethyst" type="button" data-full="/assets/img/portfolio/amethyst.webp">
+        <img src="/assets/img/portfolio/amethyst-600.webp" srcset="/assets/img/portfolio/amethyst-600.webp 600w, /assets/img/portfolio/amethyst.webp 900w" sizes="(max-width: 860px) 50vw, 480px" alt="Black tower build with violet RGB theme, nicknamed Amethyst" width="900" height="1200" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>Amethyst</strong> <span>Black tower, violet theme</span></span>
+      </button>
+      <button class="shot" id="tidal" type="button" data-full="/assets/img/portfolio/tidal.webp">
+        <img src="/assets/img/portfolio/tidal-600.webp" srcset="/assets/img/portfolio/tidal-600.webp 600w, /assets/img/portfolio/tidal.webp 900w" sizes="(max-width: 860px) 50vw, 480px" alt="White and black build with teal accent lighting, nicknamed Tidal" width="900" height="1200" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>Tidal</strong> <span>White/black, teal accents</span></span>
+      </button>
+      <button class="shot" id="glacier" type="button" data-full="/assets/img/portfolio/glacier.webp">
+        <img src="/assets/img/portfolio/glacier-600.webp" srcset="/assets/img/portfolio/glacier-600.webp 600w, /assets/img/portfolio/glacier.webp 900w" sizes="(max-width: 860px) 50vw, 480px" alt="White tower build with ice-blue lighting theme, nicknamed Glacier" width="900" height="1200" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>Glacier</strong> <span>White tower, ice-blue theme</span></span>
+      </button>
+      <button class="shot" id="arctic-bloom" type="button" data-full="/assets/img/portfolio/arctic-bloom.webp">
+        <img src="/assets/img/portfolio/arctic-bloom-600.webp" srcset="/assets/img/portfolio/arctic-bloom-600.webp 600w, /assets/img/portfolio/arctic-bloom.webp 900w" sizes="(max-width: 860px) 50vw, 480px" alt="White tower build with teal and blue loop lighting, nicknamed Arctic Bloom" width="900" height="1200" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>Arctic Bloom</strong> <span>White tower, teal/blue loop</span></span>
+      </button>
+      <button class="shot" id="midnight" type="button" data-full="/assets/img/portfolio/midnight.webp">
+        <img src="/assets/img/portfolio/midnight-600.webp" srcset="/assets/img/portfolio/midnight-600.webp 600w, /assets/img/portfolio/midnight.webp 853w" sizes="(max-width: 860px) 50vw, 480px" alt="Black tower build with deep blue glow, nicknamed Midnight" width="853" height="1844" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>Midnight</strong> <span>Black tower, deep blue glow</span></span>
+      </button>
+      <button class="shot" id="fortune" type="button" data-full="/assets/img/portfolio/fortune.webp">
+        <img src="/assets/img/portfolio/fortune-600.webp" srcset="/assets/img/portfolio/fortune-600.webp 600w, /assets/img/portfolio/fortune.webp 900w" sizes="(max-width: 860px) 50vw, 480px" alt="Black and blue build with lucky cat figurine, nicknamed Fortune" width="900" height="1200" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>Fortune</strong> <span>Black/blue, lucky cat build</span></span>
+      </button>
+      <button class="shot" id="ember" type="button" data-full="/assets/img/portfolio/ember.webp">
+        <img src="/assets/img/portfolio/ember-600.webp" srcset="/assets/img/portfolio/ember-600.webp 600w, /assets/img/portfolio/ember.webp 900w" sizes="(max-width: 860px) 50vw, 480px" alt="Black tower build with red theme, nicknamed Ember" width="900" height="1200" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>Ember</strong> <span>Black tower, red theme</span></span>
+      </button>
     </div>
   </div>
 </section>
 
-</div>
-
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head"><h2>Desk setups</h2></div>
+    <div class="gallery wide">
+      <button class="shot" id="my-pc" type="button" data-full="/assets/img/hero-build.webp">
+        <img src="/assets/img/hero-build.webp" alt="Personal gaming PC build by Vic, blue RGB theme with branded AIO display" width="1086" height="1448" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>My PC</strong> <span>Blue / white, liquid cooled</span></span>
+      </button>
+      <button class="shot" id="buildsbyvic-hq" type="button" data-full="/assets/img/bio/bio-6-today.webp">
+        <img src="/assets/img/bio/bio-6-today.webp" alt="Vic's current desk setup with white BuildsByVic-branded PC case" width="700" height="525" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>BuildsByVic HQ</strong> <span>Where the work happens</span></span>
+      </button>
+      <button class="shot" id="the-quad" type="button" data-full="/assets/img/portfolio/the-quad.webp">
+        <img src="/assets/img/portfolio/the-quad-600.webp" srcset="/assets/img/portfolio/the-quad-600.webp 600w, /assets/img/portfolio/the-quad.webp 1000w" sizes="(max-width: 860px) 50vw, 480px" alt="Four-monitor L-shaped desk setup with RGB PC case" width="1000" height="750" loading="lazy" decoding="async">
+        <span class="shot-info"><strong>The Quad</strong> <span>4-monitor trading and gaming station</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="card cta">
+      <h2>Want your build up here?</h2>
+      <p class="lede">Plan it with me on a free call. When it's done I'll photograph it, with your OK, and give it a name.</p>
+      <div class="actions">
+        <a href="/book.html#custom-build" class="btn btn-primary">Plan your build, free</a>
+        <a href="sms:+18134443599" class="btn btn-secondary">Text (813) 444-3599</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- shared:footer -->
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="footer-logo"><img src="assets/img/logo.webp" alt="BuildsByVic"></a>
-        <p class="footer-desc">Custom PC builds, repair, and upgrades — serving Tampa, Lutz, Wesley Chapel, Carrollwood, and Clearwater.</p>
+        <a href="/" class="footer-logo"><img src="/assets/img/logo.svg" alt="BuildsByVic home" width="611" height="160" loading="lazy"></a>
+        <p class="footer-desc">Custom gaming PCs, repair, and upgrades in Tampa, Lutz, Wesley Chapel, Carrollwood, and Clearwater.</p>
         <div class="footer-social">
-          <a href="https://instagram.com/buildsbyvic" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-          <a href="https://tiktok.com/@buildsbyvic" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-          <a href="https://www.youtube.com/@BuildsByVic" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
-          <a href="https://facebook.com/buildsbyvic" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M14 9h-1.5A1.5 1.5 0 0 0 11 10.5V12h3l-.5 3H11v6H8v-6H6v-3h2v-2a4 4 0 0 1 4-4h2z"/></svg></a>
+          <a href="https://instagram.com/buildsbyvic" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="https://tiktok.com/@buildsbyvic" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+          <a href="https://www.youtube.com/@BuildsByVic" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+          <a href="https://facebook.com/buildsbyvic" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M14 9h-1.5A1.5 1.5 0 0 0 11 10.5V12h3l-.5 3H11v6H8v-6H6v-3h2v-2a4 4 0 0 1 4-4h2z"/></svg></a>
         </div>
       </div>
       <div class="footer-col">
-        <h4>Site</h4>
-        <a href="services.html">Services</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="about.html">About</a>
-        <a href="track.html">Track Repair</a>
-        <a href="book.html">Book Now</a>
-        <a href="before-you-book.html">Before You Book</a>
+        <h2>Services</h2>
+        <a href="/pc-repair-tampa.html">PC repair in Tampa</a>
+        <a href="/custom-gaming-pc-tampa.html">Custom gaming PCs</a>
+        <a href="/services.html">All services &amp; prices</a>
+        <a href="/book.html">Book a call</a>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="tel:8134443599">(813) 444-3599</a>
+        <h2>More</h2>
+        <a href="/portfolio.html">Portfolio</a>
+        <a href="/about.html">About Vic</a>
+        <a href="/before-you-book.html">FAQ</a>
+        <a href="/guides/">Guides</a>
+        <a href="/track.html">Track repair</a>
+      </div>
+      <div class="footer-col">
+        <h2>Contact</h2>
+        <a href="tel:+18134443599">(813) 444-3599</a>
         <a href="mailto:buildsbyvic@gmail.com">buildsbyvic@gmail.com</a>
-        <p>Tampa, FL — by appointment</p>
-        <p>Se habla Español</p>
+        <p>Tampa, FL, by appointment</p>
+        <p>English &amp; Español</p>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> BuildsByVic. All rights reserved.</span>
-      <span>Tampa · Lutz · Wesley Chapel · Carrollwood · Clearwater</span>
-    </div>
+    <p class="footer-bottom">© <span id="year">2026</span> BuildsByVic</p>
   </div>
 </footer>
+<!-- bar -->
+<nav class="action-bar" aria-label="Quick contact">
+  <a href="tel:+18134443599">Call</a>
+  <a href="sms:+18134443599">Text</a>
+  <a href="/book.html" class="main">Book a call</a>
+</nav>
+<!-- /bar -->
 </div>
-
-<!-- Lightbox for portfolio card expand — kept outside .zoom-wrap so its
-     JS-computed pixel positioning always matches the true, unzoomed viewport -->
-<div class="lightbox-backdrop" id="lightbox-backdrop"></div>
-<div class="lightbox-card" id="lightbox-card">
-  <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
-  <img id="lightbox-img" src="" alt="">
-  <div class="portfolio-card-info">
-    <h3 id="lightbox-title"></h3>
-    <p id="lightbox-desc"></p>
+<!-- /shared:footer -->
+<dialog class="viewer" id="viewer" aria-label="Photo viewer">
+  <img alt="" id="viewer-img" width="900" height="1200">
+  <div class="viewer-bar">
+    <button type="button" data-step="-1" aria-label="Previous photo">&larr;</button>
+    <button type="button" data-step="1" aria-label="Next photo">&rarr;</button>
+    <p id="viewer-text"></p>
+    <button type="button" data-close aria-label="Close">&times;</button>
   </div>
-</div>
-
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-<script src="js/i18n-es.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/main.js"></script>
-<script>
-  // Portfolio lightbox — shared-element expand/collapse
-  (function () {
-    const backdrop = document.getElementById('lightbox-backdrop');
-    const card = document.getElementById('lightbox-card');
-    const img = document.getElementById('lightbox-img');
-    const title = document.getElementById('lightbox-title');
-    const desc = document.getElementById('lightbox-desc');
-    const closeBtn = document.getElementById('lightbox-close');
-    const cards = document.querySelectorAll('.portfolio-card');
-
-    let originRect = null;
-    let isOpen = false;
-    let currentRatio = 3 / 4;
-    let currentMaxW = 640;
-    let closeCleanupTimer = null;
-
-    function computeTargetSize(ratio, maxWCap) {
-      const maxW = Math.min(window.innerWidth * 0.82, maxWCap);
-      const maxH = window.innerHeight * 0.82;
-      let w = maxW;
-      let h = w / ratio;
-      if (h > maxH) {
-        h = maxH;
-        w = h * ratio;
-      }
-      return { w: w, h: h };
-    }
-
-    function openFromCard(el) {
-      if (closeCleanupTimer) {
-        clearTimeout(closeCleanupTimer);
-        closeCleanupTimer = null;
-      }
-      const rect = el.getBoundingClientRect();
-      const srcImg = el.querySelector('img');
-      const h3 = el.querySelector('h3');
-      const p = el.querySelector('p');
-
-      originRect = rect;
-      img.src = srcImg.src;
-      img.alt = srcImg.alt;
-      title.textContent = h3 ? h3.textContent : '';
-      desc.textContent = p ? p.textContent : '';
-      currentRatio = (srcImg.naturalWidth && srcImg.naturalHeight) ? (srcImg.naturalWidth / srcImg.naturalHeight) : (3 / 4);
-      currentMaxW = el.classList.contains('setup-card') ? 980 : 640;
-
-      // Start the lightbox card at the exact position/size of the clicked card
-      card.style.top = rect.top + 'px';
-      card.style.left = rect.left + 'px';
-      card.style.width = rect.width + 'px';
-      card.style.height = rect.height + 'px';
-      card.style.transition = 'none';
-      card.classList.add('open');
-      backdrop.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      isOpen = true;
-
-      // Force a reflow so the browser registers the start position before animating
-      void card.offsetHeight;
-      card.style.transition = '';
-
-      requestAnimationFrame(() => {
-        const size = computeTargetSize(currentRatio, currentMaxW);
-        card.style.top = ((window.innerHeight - size.h) / 2) + 'px';
-        card.style.left = ((window.innerWidth - size.w) / 2) + 'px';
-        card.style.width = size.w + 'px';
-        card.style.height = size.h + 'px';
-      });
-    }
-
-    function close() {
-      if (!isOpen || !originRect) return;
-      card.style.top = originRect.top + 'px';
-      card.style.left = originRect.left + 'px';
-      card.style.width = originRect.width + 'px';
-      card.style.height = originRect.height + 'px';
-      backdrop.classList.remove('open');
-      document.body.style.overflow = '';
-      isOpen = false;
-
-      if (closeCleanupTimer) clearTimeout(closeCleanupTimer);
-      closeCleanupTimer = setTimeout(() => {
-        card.classList.remove('open');
-        closeCleanupTimer = null;
-      }, 420);
-    }
-
-    cards.forEach(el => {
-      el.addEventListener('click', () => openFromCard(el));
-    });
-
-    backdrop.addEventListener('click', close);
-    closeBtn.addEventListener('click', close);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') close();
-    });
-
-    // Keep the open lightbox aligned if the window resizes
-    window.addEventListener('resize', () => {
-      if (!isOpen) return;
-      const size = computeTargetSize(currentRatio, currentMaxW);
-      card.style.top = ((window.innerHeight - size.h) / 2) + 'px';
-      card.style.left = ((window.innerWidth - size.w) / 2) + 'px';
-      card.style.width = size.w + 'px';
-      card.style.height = size.h + 'px';
-    });
-  })();
-
-  // Highlight the build someone was linked to (e.g. from a testimonial's "See the build" link).
-  // Scrolling happens after full page load (images included) — the native
-  // anchor-scroll fires too early, before images load and the page settles
-  // to its final height, which can leave the browser scrolled to the wrong spot.
-  (function(){
-    const hash = window.location.hash.replace('#', '');
-    if (!hash) return;
-    const target = document.getElementById(hash);
-    if (!target || !target.classList.contains('portfolio-card')) return;
-
-    function focusTarget(){
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(() => target.classList.add('highlight-target'), 300);
-    }
-
-    if (document.readyState === 'complete') {
-      focusTarget();
-    } else {
-      window.addEventListener('load', focusTarget);
-    }
-  })();
-</script>
-<script>
-  document.querySelectorAll('.portfolio-tab').forEach(function(tab){
-    tab.addEventListener('click', function(){
-      document.querySelectorAll('.portfolio-tab').forEach(function(t){ t.classList.remove('active'); });
-      document.querySelectorAll('.portfolio-panel').forEach(function(p){ p.classList.remove('active'); });
-      tab.classList.add('active');
-      document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
-    });
-  });
-</script>
+</dialog>
+<script src="/js/portfolio.js" defer></script>
 </body>
 </html>
