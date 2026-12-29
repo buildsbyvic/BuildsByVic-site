@@ -144,6 +144,7 @@ h3 { font-size: 1.2rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .grid-2 > *, .grid-3 > * { min-width: 0; overflow-wrap: break-word; }
 .more { margin-top: 28px; }
+.more.two { display: flex; flex-wrap: wrap; gap: 10px 28px; }
 @media (max-width: 860px) {
   .grid-2, .grid-3, .split { grid-template-columns: 1fr; }
   .split { gap: 32px; }
@@ -302,17 +303,20 @@ a.card:hover { border-color: var(--blue); background: var(--surface-hi); }
 .shot-info { position: absolute; inset: auto 0 0; padding: 44px 18px 16px; background: linear-gradient(to top, rgba(10,13,18,0.95), rgba(10,13,18,0.7) 55%, transparent); }
 .shot-info strong { display: block; font: 600 1.12rem var(--font-display); }
 .shot-info span { color: var(--slate); font-size: 0.87rem; }
+.shot-info .parts { display: block; margin-top: 4px; color: var(--white, #F5F7FA); font-size: 0.82rem; }
 @media (max-width: 860px) {
   .gallery { grid-template-columns: 1fr 1fr; gap: 12px; }
   .gallery .shot:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: 4 / 3; }
   .shot-info { padding: 36px 12px 12px; }
+  .gallery .shot-info .parts { display: none; } /* shown when the photo is opened */
 }
 
 .viewer { margin: auto; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--white); overflow: hidden; max-width: 94vw; max-height: 92vh; }
 .viewer::backdrop { background: rgba(5,7,10,0.88); }
-.viewer img { max-width: 94vw; max-height: 78vh; width: auto; }
+.viewer img { max-width: 100%; max-height: 78vh; width: auto; margin: 0 auto; }
 .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; }
 .viewer-bar p { flex: 1; font-size: 0.95rem; color: var(--slate); }
+.viewer-bar .parts { display: block; color: var(--white); }
 .viewer-bar strong { color: var(--white); display: block; }
 .viewer-bar button { min-width: 44px; height: 44px; background: none; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--white); font-size: 1.1rem; }
 .viewer-bar button:hover { border-color: var(--blue); }
