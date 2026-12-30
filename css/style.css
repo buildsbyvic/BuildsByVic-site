@@ -531,6 +531,10 @@ td.price { color: var(--amber); font-size: 1rem; white-space: nowrap; }
 .statuses li::after { content: ""; position: absolute; left: calc(8px - var(--trace) / 2); top: 24px; bottom: 1.6px; width: var(--trace); background: var(--blue-dim); }
 .statuses li:last-child { padding-bottom: 0; }
 .statuses li:last-child::after { display: none; }
+/* After a lookup, js/track.js fills every step up to the current one */
+.statuses .done::before { background: var(--amber); border-color: var(--amber); }
+.statuses .done:has(+ .done)::after { background: var(--amber); }
+.statuses [aria-current]::before { box-shadow: 0 0 0 5px rgba(255,138,61,0.22), 0 0 18px rgba(255,138,61,0.5); }
 @media (min-width: 861px) { .statuses { margin-left: -36px; } .split > :first-child:has(+ div .statuses) { margin-right: 34px; } }
 
 /* ---------- Footer ---------- */
@@ -643,6 +647,10 @@ td.price { color: var(--amber); font-size: 1rem; white-space: nowrap; }
 
   .t-lines li.new { animation: print 0.35s ease-out; }
   @keyframes print { from { opacity: 0; transform: translateY(-14px); } }
+
+  /* Tracker: the orange runs down the list, dot, line, dot */
+  .statuses .done::before { transition: background 0.2s calc(var(--n) * 160ms), border-color 0.2s calc(var(--n) * 160ms), box-shadow 0.3s calc(var(--n) * 160ms + 120ms); }
+  .statuses .done::after { transition: background 0.16s calc(var(--n) * 160ms + 80ms); }
 
   .ways li::before { transform-origin: left; }
   .ways li.seen::before { animation: run 0.9s calc(var(--i, 0) * 120ms + 250ms) ease-out backwards; }
