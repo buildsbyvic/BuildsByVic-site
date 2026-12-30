@@ -57,6 +57,12 @@ def meta_of(src):
     return (norm(title[1]) if title else ""), (norm(desc[1]) if desc else "")
 
 
+def preview_of(page, lang="en"):
+    """The page's own link-preview picture, drawn by tools/previews.cjs."""
+    slug = page[:-5].replace("/", "-")
+    return f"assets/img/og/{slug}{'-es' if lang == 'es' and page not in NO_SPANISH else ''}.jpg"
+
+
 # ---------- shared parts ----------
 
 def shared_head(page, title, desc, lang="en"):
@@ -77,7 +83,8 @@ def shared_head(page, title, desc, lang="en"):
         f'<meta property="og:url" content="{url}">',
         f'<meta property="og:title" content="{t}">',
         f'<meta property="og:description" content="{d}">',
-        f'<meta property="og:image" content="{SITE}/assets/img/og/og-default.jpg">',
+        f'<meta property="og:image" content="{SITE}/{preview_of(page, lang)}">',
+        f'<meta property="og:image:alt" content="{t}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',
@@ -375,6 +382,8 @@ def check():
         a = audits[path]
         bad = lambda msg: problems.append(f"{path}: {msg}")
         name = path[3:] if path.startswith("es/") else path
+        if not (ROOT / preview_of(name, "es" if path.startswith("es/") else "en")).is_file():
+            bad("no preview picture, run tools/previews.cjs")
         if a.h1 != 1:
             bad(f"{a.h1} h1 headings")
         if any(y - x > 1 for x, y in zip(a.levels, a.levels[1:])):

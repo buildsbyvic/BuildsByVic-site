@@ -11,6 +11,7 @@ Source for [buildsbyvic.com](https://buildsbyvic.com), a custom PC build and com
 | Spanish text | `tools/es.json` (`text` for plain lines, `blocks` for paragraphs with links, `meta` for titles and descriptions) |
 | Header, footer, shared `<head>` | `tools/partials/`, copied into every page between the `<!-- shared:... -->` markers |
 | Styles | `css/style.css` |
+| Link previews | `assets/img/og/`, one picture per page and language, drawn by `tools/previews.cjs` |
 | Scripts | `js/main.js` (every page), `js/book.js`, `js/track.js`, `js/portfolio.js` |
 | Booking | Cal.com calendars (`buildsbyvic/pc-services-consultation` and `buildsbyvic/custom-gaming-pc-consult`) |
 | Forms | Formspree, sent in the background, then `thanks.html` |
@@ -24,7 +25,7 @@ Source for [buildsbyvic.com](https://buildsbyvic.com), a custom PC build and com
 3. `python3 tools/site.py check` looks for broken links, missing Spanish, bad titles, invalid structured data and more.
 4. Preview with `python3 -m http.server 8080`, then commit. See `CLAUDE.md` for the push rules.
 
-There is nothing to install: the tool only needs Python 3.
+There is nothing to install: the tool only needs Python 3. The one exception is `tools/previews.cjs`, which needs Playwright. Run it after changing a page's headline or adding a page.
 
 ## Good to know
 
