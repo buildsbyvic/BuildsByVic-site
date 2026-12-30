@@ -63,9 +63,82 @@ def preview_of(page, lang="en"):
     return f"assets/img/og/{slug}{'-es' if lang == 'es' and page not in NO_SPANISH else ''}.jpg"
 
 
+# ---------- styles ----------
+# Each page carries its own copy of the rules it uses, so it can be drawn
+# without waiting for a second file. css/style.css stays the only source.
+
+def css_rules(text):
+    """Split CSS into (selector, body) pairs. Bodies stay as text."""
+    out, at, depth, start = [], 0, 0, 0
+    for i, c in enumerate(text):
+        if c == "{":
+            if not depth:
+                head, start = text[at:i].strip(), i + 1
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if not depth:
+                out.append((head, text[start:i]))
+                at = i + 1
+    return out
+
+
+def css_small(body):
+    parts = [d.partition(":") for d in re.split(r";(?![^(]*\))", body)]
+    return ";".join(f"{k.strip()}:{re.sub(r', ', ',', re.sub(r'\\s+', ' ', v)).strip()}" for k, _, v in parts if k.strip())
+
+
+def css_for(words):
+    """The styles whose classes all appear in `words` (this page and the scripts)."""
+    def split(sel):   # commas outside brackets
+        return re.split(r",(?![^(]*\))", sel)
+
+    def used(sel):
+        sel = re.sub(r":(?:not|is|where)\([^)]*\)", "", sel)
+        return all(c in words for c in re.findall(r"\.(-?[A-Za-z_][\w-]*)", sel))
+
+    def walk(text):
+        out = []
+        for head, body in css_rules(text):
+            head = re.sub(r"\s+", " ", head)
+            if head.startswith(("@media", "@supports")):
+                inner = walk(body)
+                if inner:
+                    out.append(f"{head}{{{inner}}}")
+            elif head.startswith("@keyframes"):
+                out.append(f"{head}{{{''.join(f'{h}{{{css_small(b)}}}' for h, b in css_rules(body))}}}")
+            elif head.startswith("@"):
+                out.append(f"{head}{{{css_small(body)}}}")
+            else:
+                keep = [s.strip() for s in split(head) if used(s)]
+                if keep:
+                    out.append(f"{','.join(keep)}{{{css_small(body)}}}")
+        return "".join(out)
+
+    css = re.sub(r"/\*.*?\*/", "", (ROOT / "css/style.css").read_text(), flags=re.S)
+    css = walk(css.replace("url('../", "url('/"))
+    for name in re.findall(r"@keyframes ([\w-]+)", css):
+        if not re.search(rf"animation[\w-]*:[^;}}]*(?<![\w-]){name}(?![\w-])", css):
+            css = re.sub(rf"@keyframes {name}\{{(?:[^{{}}]*\{{[^{{}}]*\}})*\}}", "", css)
+    return css
+
+
+SCRIPT_WORDS = set()
+MONO = re.compile(r'class="[^"]*\b(?:price|paper|steps)\b')
+
+
+def page_css(src):
+    if not SCRIPT_WORDS:
+        for js in (ROOT / "js").glob("*.js"):
+            SCRIPT_WORDS.update(re.findall(r"[\w-]+", js.read_text()))
+        SCRIPT_WORDS.add("js")
+    words = {w for c in re.findall(r'class="([^"]*)"', src) for w in c.split()}
+    return css_for(words | SCRIPT_WORDS)
+
+
 # ---------- shared parts ----------
 
-def shared_head(page, title, desc, lang="en"):
+def shared_head(page, title, desc, css, mono, lang="en"):
     url = SITE + url_path(page, lang)
     out = []
     if page in NOINDEX:
@@ -89,7 +162,9 @@ def shared_head(page, title, desc, lang="en"):
         '<meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
-    return "\n".join(out) + "\n" + (ROOT / "tools/partials/head.html").read_text().strip()
+    if mono:   # prices and tickets use this font, so fetch it with the page
+        out.append('<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>')
+    return "\n".join(out) + "\n" + (ROOT / "tools/partials/head.html").read_text().strip().replace("{{css}}", css)
 
 
 def shared_part(name, page):
@@ -114,9 +189,9 @@ def fill(src, name, content):
 def sync(page):
     src = (ROOT / page).read_text()
     title, desc = meta_of(src)
-    src = fill(src, "head", shared_head(page, title, desc))
     src = fill(src, "header", shared_part("header", page))
-    return fill(src, "footer", shared_part("footer", page))
+    src = fill(src, "footer", shared_part("footer", page))
+    return fill(src, "head", shared_head(page, title, desc, page_css(src), bool(MONO.search(src))))
 
 
 # ---------- Spanish ----------
@@ -249,7 +324,7 @@ def spanish(page, src, es):
     head = src[:body_at].replace('<html lang="en">', '<html lang="es">')
     head = re.sub(r"<title>.*?</title>", lambda m: f"<title>{esc(new_title)}</title>", head, flags=re.S)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + esc(new_desc, True), head)
-    head = fill(head, "head", shared_head(page, new_title, new_desc, "es"))
+    head = fill(head, "head", shared_head(page, new_title, new_desc, re.search(r"<style>(.*?)</style>", head, re.S)[1], bool(MONO.search(src)), "es"))
 
     def ld(m):
         data = translate_ld(json.loads(m[2]), es)

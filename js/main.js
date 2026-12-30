@@ -103,13 +103,21 @@
       });
     }, { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
     var pile = window.matchMedia('(min-width: 861px)').matches;
+    // The browser reports positions in its own time, so nothing here forces a layout
+    var sort = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var el = entry.target;
+        sort.unobserve(el);
+        if (entry.boundingClientRect.top < window.innerHeight) return;
+        var peers = Array.prototype.filter.call(el.parentElement.children, function (x) { return x.tagName === el.tagName; });
+        el.style.setProperty('--i', peers.indexOf(el) % 3);
+        el.classList.add('wait');
+        watch.observe(el);
+      });
+    });
     document.querySelectorAll('.section-head, main .card, .shot, .said, .owned, .steps li, .ways li, .versus li, .facts li, .group > h2, .faq h2, .story .print').forEach(function (el) {
       if (el.closest('.picker, form, [role="tabpanel"], .tab-panel') || (pile && el.matches('.print'))) return;
-      if (el.getBoundingClientRect().top < window.innerHeight) return;
-      var peers = Array.prototype.filter.call(el.parentElement.children, function (x) { return x.tagName === el.tagName; });
-      el.style.setProperty('--i', peers.indexOf(el) % 3);
-      el.classList.add('wait');
-      watch.observe(el);
+      sort.observe(el);
     });
   }
 

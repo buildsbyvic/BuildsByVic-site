@@ -4,15 +4,28 @@
 <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
 <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css">
+<style>{{css}}</style>
 <script src="/js/main.js" defer></script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-13G6WN4VFG"></script>
+<!-- Google Analytics: loads at the first touch, scroll or key, or 4 seconds after the page is done -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-13G6WN4VFG');
+  (function () {
+    var on = ['pointerdown', 'pointermove', 'scroll', 'keydown'], done;
+    function load() {
+      if (done) return;
+      done = true;
+      on.forEach(function (e) { removeEventListener(e, load); });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-13G6WN4VFG';
+      document.head.appendChild(s);
+    }
+    on.forEach(function (e) { addEventListener(e, load, { passive: true }); });
+    addEventListener('load', function () { setTimeout(load, 4000); });
+  })();
 </script>
 <!-- Umami analytics -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="473ae293-5917-48ef-b0ee-330e7e3a5105"></script>

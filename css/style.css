@@ -208,7 +208,10 @@ a.card:hover { border-color: var(--blue); background: var(--surface-hi); }
 .hero-text { position: relative; z-index: 1; }
 /* The photo is wider than the PC: its desk and wall fade into the page around it */
 .rig img { position: absolute; top: 0; left: calc(-430 / 1086 * 100%); width: calc(1946 / 1086 * 100%); max-width: none; transform: translateY(calc(-360 / 1920 * 100%)); }
-.leads { position: absolute; top: 0; left: 0; width: 100%; overflow: visible; fill: none; stroke: var(--blue); }
+.leads { position: absolute; overflow: hidden; pointer-events: none; }
+.leads.side { left: calc(-80 / 1086 * 100%); top: 0; width: calc(740 / 1086 * 100%); aspect-ratio: 740 / 1286; }
+.leads.under { left: 0; top: 0; width: calc(800 / 1086 * 100%); aspect-ratio: 800 / 1560; }
+.leads svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--blue); }
 .leads path { stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
 .leads circle { fill: var(--bg); stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
 .leads path:last-of-type, .leads circle:last-of-type { stroke: var(--amber); }
@@ -390,6 +393,8 @@ a.card:hover { border-color: var(--blue); background: var(--surface-hi); }
 /* Home: what people said, next to the PC it's about */
 .words blockquote { text-indent: -0.46em; text-wrap: pretty; font-family: var(--font-display); font-weight: 500; }
 .words figcaption { margin-top: 14px; color: var(--slate); font-weight: 500; }
+/* The h2 is small here so the client's words stay the loudest thing */
+.words h2 { font-size: 1.35rem; color: var(--slate); margin-bottom: 26px; }
 .said blockquote { font-size: clamp(1.5rem, 3.3vw, 2.5rem); line-height: 1.28; letter-spacing: -0.015em; }
 .said em { font-style: normal; color: var(--amber); }
 .owned { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: center; margin-top: 64px; }
@@ -613,7 +618,7 @@ td.price { color: var(--amber); font-size: 1rem; white-space: nowrap; }
 .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px var(--gap); }
 .footer-logo img { height: 32px; width: auto; }
 .footer-desc { color: var(--slate); font-size: 0.93rem; max-width: 34ch; margin-top: 14px; }
-.footer-col h2 { font: 600 0.95rem var(--font-body); letter-spacing: 0; margin-bottom: 10px; }
+.footer-title { font: 600 0.95rem var(--font-body); letter-spacing: 0; margin-bottom: 10px; }
 .footer-col a, .footer-col p { display: block; color: var(--slate); font-size: 0.93rem; padding: 6px 0; }
 .footer-col a:hover { color: var(--blue); }
 .footer-social { display: flex; gap: 10px; margin-top: 18px; }
@@ -696,9 +701,14 @@ td.price { color: var(--amber); font-size: 1rem; white-space: nowrap; }
   .btn-primary:hover { box-shadow: 0 6px 26px rgba(255,138,61,0.32); transform: translateY(-1px); }
   .btn:active { transform: translateY(1px) scale(0.985); }
 
-  /* The traces draw themselves out of the PC once */
-  .leads path { stroke-dasharray: 1; animation: lead 0.9s 0.25s ease-out backwards; }
-  @keyframes lead { from { stroke-dashoffset: 1; } }
+  /* The traces run out of the PC once: a window slides open while the drawing
+     slides back the same amount, so only the window's edge seems to move */
+  .leads { animation: open 0.9s 0.25s ease-out backwards; }
+  .leads svg { animation: hold 0.9s 0.25s ease-out backwards; }
+  .leads.side { --from: 100%, 0; --back: -100%, 0; }
+  .leads.under { --from: 0, -100%; --back: 0, 100%; }
+  @keyframes open { from { transform: translate(var(--from)); } }
+  @keyframes hold { from { transform: translate(var(--back)); } }
 
   .hero-img { isolation: isolate; }
   .hero-img::before { z-index: -1; animation: breathe 7s ease-in-out infinite alternate; }
