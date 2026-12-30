@@ -131,26 +131,25 @@
 <!-- /shared:header -->
 <main id="main">
 <section class="hero">
-  <div class="container split">
-    <div>
-      <h1>Arreglo de PC y PCs gaming a la medida en Tampa</h1>
-      <p class="lede">Soy Vic. Arreglo, mejoro y armo PCs en toda el área de Tampa Bay. Sabes el precio antes de que empiece, y no hago nada hasta que me digas que sí.</p>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>Soy Vic. Arreglo y armo PCs en Tampa.</h1>
+      <p class="lede">Sabes el precio antes de que empiece, y no hago nada hasta que me digas que sí. Esa PC es la mía, por cierto.</p>
       <div class="actions">
         <a href="/es/book.html" class="btn btn-primary">Reserva una llamada</a>
-        <a href="/es/services.html" class="btn btn-secondary">Ver precios</a>
+        <a href="sms:+18134443599" class="link">o mándame un texto al (813) 444-3599</a>
       </div>
     </div>
-    <div class="hero-img">
-      <img src="/assets/img/hero-build-640.webp" srcset="/assets/img/hero-build-640.webp 640w, /assets/img/hero-build-828.webp 828w, /assets/img/hero-build.webp 1086w" sizes="(max-width: 860px) calc(100vw - 48px), 600px" alt="PC gaming armada por BuildsByVic con luces RGB azules" width="1086" height="1448" fetchpriority="high">
+    <div class="rig">
+      <img src="/assets/img/hero-pc-760.webp" srcset="/assets/img/hero-pc-480.webp 480w, /assets/img/hero-pc-760.webp 760w, /assets/img/hero-pc-1086.webp 1086w" sizes="(max-width: 860px) min(calc(100vw - 48px), 460px), 600px" alt="La PC gaming blanca de Vic, con luces azules y el logo de BuildsByVic en la pantalla" width="1086" height="1286" fetchpriority="high">
+      <svg class="leads side" viewBox="0 0 1086 1286" aria-hidden="true"><path pathLength="1" d="M215 470H110L30 390H-70"/><path pathLength="1" d="M135 740H40L-10 790H-70"/><path pathLength="1" d="M645 1010L475 1180H-70"/><circle cx="215" cy="470" r="9"/><circle cx="135" cy="740" r="9"/><circle cx="645" cy="1010" r="9"/></svg>
+      <svg class="leads under" viewBox="0 0 1086 1286" aria-hidden="true"><path pathLength="1" d="M215 470H110L16 564V1510L46 1540H76"/><path pathLength="1" d="M135 740L60 815V1320L90 1350H120"/><path pathLength="1" d="M695 1050V1490L745 1540H775"/><circle cx="215" cy="470" r="12"/><circle cx="135" cy="740" r="12"/><circle cx="695" cy="1050" r="12"/></svg>
+      <ul class="rig-notes">
+        <li><strong data-no-i18n>Ryzen 7 9800X3D</strong> <span>detrás de la pantalla</span></li>
+        <li><strong data-no-i18n>RTX 4070 Ti Super</strong> <span>hace el trabajo pesado</span></li>
+        <li><strong>Bicicletica</strong> <span>suma 0 FPS</span></li>
+      </ul>
     </div>
-  </div>
-  <div class="container" style="margin-top:44px">
-    <ul class="facts">
-      <li><strong>Precios publicados</strong> <span>Mano de obra fija, sin cargos sorpresa</span></li>
-      <li><strong>30 días de garantía</strong> <span>Si vuelve el mismo problema, lo arreglo</span></li>
-      <li><strong>Voy a donde estás</strong> <span>O me la traes, con cita previa</span></li>
-      <li><strong>Experiencia en Geek Squad</strong> <span>Español e inglés</span></li>
-    </ul>
   </div>
 </section>
 
@@ -158,73 +157,73 @@
   <div class="container">
     <div class="section-head">
       <h2>¿Qué le pasa a tu PC?</h2>
-      <p class="lede">Escoge lo que más se parezca y mira lo que haría y cuánto cuesta.</p>
+      <p class="lede">Escoge lo que más se parezca y te hago el ticket.</p>
     </div>
     <div class="picker">
       <div class="picker-list" role="tablist" aria-label="Problemas de PC" hidden>
-        <button type="button" role="tab" id="t-on" aria-controls="p-on" aria-selected="false">No enciende</button>
-        <button type="button" role="tab" id="t-crash" aria-controls="p-crash" aria-selected="false">Se cierra o da pantalla azul</button>
-        <button type="button" role="tab" id="t-slow" aria-controls="p-slow" aria-selected="false">Siempre está lenta</button>
-        <button type="button" role="tab" id="t-hot" aria-controls="p-hot" aria-selected="false">Se calienta o hace ruido</button>
-        <button type="button" role="tab" id="t-virus" aria-controls="p-virus" aria-selected="false">Anuncios o un virus</button>
-        <button type="button" role="tab" id="t-fps" aria-controls="p-fps" aria-selected="false">Pocos FPS en los juegos</button>
-        <button type="button" role="tab" id="t-files" aria-controls="p-files" aria-selected="false">Mover o guardar archivos</button>
-        <button type="button" role="tab" id="t-new" aria-controls="p-new" aria-selected="false">Quiero una PC nueva</button>
+        <button type="button" role="tab" id="t-on" aria-controls="p-on" aria-selected="false">“No enciende.”</button>
+        <button type="button" role="tab" id="t-crash" aria-controls="p-crash" aria-selected="false">“Se cierra sola.”</button>
+        <button type="button" role="tab" id="t-slow" aria-controls="p-slow" aria-selected="false">“Siempre está lenta.”</button>
+        <button type="button" role="tab" id="t-hot" aria-controls="p-hot" aria-selected="false">“Se calienta y hace ruido.”</button>
+        <button type="button" role="tab" id="t-virus" aria-controls="p-virus" aria-selected="false">“Creo que tiene un virus.”</button>
+        <button type="button" role="tab" id="t-fps" aria-controls="p-fps" aria-selected="false">“Los juegos me van mal.”</button>
+        <button type="button" role="tab" id="t-files" aria-controls="p-files" aria-selected="false">“Necesito mover mis archivos.”</button>
+        <button type="button" role="tab" id="t-new" aria-controls="p-new" aria-selected="false">“Quiero una PC nueva.”</button>
       </div>
       <div>
-        <div class="card picker-panel" role="tabpanel" id="p-on" aria-labelledby="t-on">
-          <h3>No enciende</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-on" aria-labelledby="t-on">
+          <h3>Diagnóstico de PC</h3>
           <p class="muted">Pruebo la fuente de poder, la motherboard, la memoria y las conexiones una por una hasta encontrar lo que falló. Después te lo explico claro y te doy el precio del arreglo.</p>
-          <span class="price">$40</span>
+          <p class="t-total"><span>Mano de obra</span> <strong>$40</strong></p>
           <p class="hint">Diagnóstico, de 30 a 45 minutos. Los $40 se descuentan de la cuenta si decides hacer el arreglo.</p>
           <div class="actions"><a href="/es/book.html?service=diagnostic" class="btn btn-primary">Reserva tu llamada</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-crash" aria-labelledby="t-crash">
-          <h3>Se cierra, se congela o da pantalla azul</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-crash" aria-labelledby="t-crash">
+          <h3>Diagnóstico de PC</h3>
           <p class="muted">Puede ser la memoria, el calor, los drivers, un disco que está fallando o el mismo Windows. Averiguo cuál es antes de que nadie gaste dinero en piezas.</p>
-          <span class="price">$40</span>
+          <p class="t-total"><span>Mano de obra</span> <strong>$40</strong></p>
           <p class="hint">Diagnóstico, de 30 a 45 minutos. Los $40 se descuentan de la cuenta si decides hacer el arreglo.</p>
           <div class="actions"><a href="/es/book.html?service=diagnostic" class="btn btn-primary">Reserva tu llamada</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-slow" aria-labelledby="t-slow">
-          <h3>Siempre está lenta</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-slow" aria-labelledby="t-slow">
+          <h3>SSD o Windows desde cero</h3>
           <p class="muted">Si Windows está en un disco duro viejo, pasarlo a un SSD suele ser el cambio que más se nota. Si el disco está bien, una instalación limpia de Windows casi siempre lo resuelve.</p>
-          <span class="price">De $55 a $95</span>
+          <p class="t-total"><span>Mano de obra</span> <strong>De $55 a $95</strong></p>
           <p class="hint">Instalar un SSD cuesta $55, o $95 si también te paso los archivos. Reinstalar Windows cuesta $95.</p>
           <div class="actions"><a href="/es/book.html?service=drive" class="btn btn-primary">Reserva tu llamada</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-hot" aria-labelledby="t-hot">
-          <h3>Se calienta o hace mucho ruido</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-hot" aria-labelledby="t-hot">
+          <h3>Limpieza de polvo y pasta térmica</h3>
           <p class="muted">Limpio el polvo y cambio la pasta térmica del procesador, y así bajan la temperatura y el ruido de los ventiladores.</p>
-          <span class="price">$55</span>
+          <p class="t-total"><span>Mano de obra</span> <strong>$55</strong></p>
           <p class="hint">Limpieza y pasta térmica, unos 45 minutos. Son $20 más por la tarjeta de video.</p>
           <div class="actions"><a href="/es/book.html?service=cleaning" class="btn btn-primary">Reserva tu llamada</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-virus" aria-labelledby="t-virus">
-          <h3>Tienes anuncios raros o un virus</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-virus" aria-labelledby="t-virus">
+          <h3>Eliminación de virus y malware</h3>
           <p class="muted">Saco los virus, los anuncios y toda la basura que vino con ellos, y después reviso que no quede nada.</p>
-          <span class="price">$100</span>
+          <p class="t-total"><span>Mano de obra</span> <strong>$100</strong></p>
           <p class="hint">Eliminación de virus y malware, más o menos una hora.</p>
           <div class="actions"><a href="/es/book.html?service=virus" class="btn btn-primary">Reserva tu llamada</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-fps" aria-labelledby="t-fps">
-          <h3>Los juegos no corren como deben</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-fps" aria-labelledby="t-fps">
+          <h3>Instalar RAM o tarjeta de video</h3>
           <p class="muted">Dime qué piezas tienes y qué juegas. Busco lo que está frenando la PC y te digo qué pieza vale la pena comprar, si hace falta alguna. Después la instalo y la pruebo.</p>
-          <span class="price">$45</span>
+          <p class="t-total"><span>Mano de obra</span> <strong>$45</strong></p>
           <p class="hint">Instalar RAM o tarjeta de video, unos 30 minutos.</p>
           <div class="actions"><a href="/es/book.html?service=ram-gpu" class="btn btn-primary">Reserva tu llamada</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-files" aria-labelledby="t-files">
-          <h3>Necesitas mover o guardar tus archivos</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-files" aria-labelledby="t-files">
+          <h3>Respaldo o traspaso de datos</h3>
           <p class="muted">Paso tus archivos, fotos y configuraciones a un disco nuevo, a otra PC o a un disco externo.</p>
-          <span class="price">$75</span>
+          <p class="t-total"><span>Mano de obra</span> <strong>$75</strong></p>
           <p class="hint">Respaldo o traspaso de datos, de 30 a 60 minutos. Baja a $40 si ya te estoy haciendo otra reparación.</p>
           <div class="actions"><a href="/es/book.html?service=data" class="btn btn-primary">Reserva tu llamada</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-new" aria-labelledby="t-new">
-          <h3>Quieres una PC nueva</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-new" aria-labelledby="t-new">
+          <h3>Armado de PC a la medida</h3>
           <p class="muted">Dime tu presupuesto y a qué juegas o en qué trabajas. Escogemos las piezas juntos, tú las pides, y yo la armo completa y la pruebo.</p>
-          <span class="price">$250</span>
+          <p class="t-total"><span>Mano de obra</span> <strong>$250</strong></p>
           <p class="hint">Mano de obra fija por armar la PC completa. Planearla conmigo primero es gratis.</p>
           <div class="actions"><a href="/es/book.html#custom-build" class="btn btn-primary">Reserva tu llamada</a></div>
         </div>
@@ -235,6 +234,30 @@
 </section>
 
 <section class="section">
+  <div class="container words">
+    <figure class="said">
+      <blockquote data-i18n="review-jackson">“Terminó rápido y con eficiencia, y me dejó participar en el armado. Así sentí que era <em>mi</em> PC. Solo piezas de alta calidad, sin atajos. Hace año y medio que la tengo y hasta ahora ningún problema.”</blockquote>
+      <figcaption>— Jackson B., reseña de Google (traducida del inglés)</figcaption>
+    </figure>
+    <div class="owned">
+      <a class="print" href="/es/portfolio.html#midnight"><img src="/assets/img/portfolio/midnight-600.webp" srcset="/assets/img/portfolio/midnight-600.webp 600w, /assets/img/portfolio/midnight.webp 853w" sizes="(max-width: 860px) 80vw, 420px" alt="Torre negra con luz azul intensa, apodada Midnight" width="853" height="1844" loading="lazy" decoding="async"><span class="cap">Midnight</span></a>
+      <figure>
+        <blockquote>“Me ayudó mucho y me respondió todas las preguntas. Los cables quedaron bien organizados, las piezas fueron exactamente las que pedí y nunca me presionó con upgrades que no necesitaba.”</blockquote>
+        <figcaption>— Alberto G., reseña de Google (traducida del inglés)</figcaption>
+      </figure>
+    </div>
+    <div class="owned flip">
+      <a class="print" href="/es/portfolio.html#tidal"><img src="/assets/img/portfolio/tidal-600.webp" srcset="/assets/img/portfolio/tidal-600.webp 600w, /assets/img/portfolio/tidal.webp 900w" sizes="(max-width: 860px) 80vw, 420px" alt="PC blanca y negra con luces verde azulado, apodada Tidal" width="900" height="1200" loading="lazy" decoding="async"><span class="cap">Tidal</span></a>
+      <figure>
+        <blockquote>“Desde la cita hasta la PC terminada, todo fue facilísimo. Vic fue honesto y claro en todo momento, y eso ayuda muchísimo a alguien como yo que no sabe mucho de computadoras.”</blockquote>
+        <figcaption>— Sophia H., reseña de Google (traducida del inglés)</figcaption>
+      </figure>
+    </div>
+    <p class="more two"><a href="/es/portfolio.html" class="link">Ver todas las PCs</a> <a href="/es/about.html#reviews" class="link">Leer todas las reseñas</a> <a href="/es/custom-gaming-pc-tampa.html" class="link">Cómo armo una PC</a></p>
+  </div>
+</section>
+
+<section class="section band">
   <div class="container">
     <div class="section-head">
       <h2>Lo que hago diferente</h2>
@@ -248,76 +271,15 @@
   </div>
 </section>
 
-<section class="section band">
-  <div class="container">
-    <div class="section-head">
-      <h2>Lo que dicen mis clientes</h2>
-    </div>
-    <div class="reviews">
-      <figure class="card review">
-        <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
-        <blockquote data-i18n="review-jackson">“Terminó rápido y con eficiencia, y me dejó participar en el armado. Así sentí que era <em>mi</em> PC. Solo piezas de alta calidad, sin atajos. Hace año y medio que la tengo y hasta ahora ningún problema.”</blockquote>
-        <figcaption>— Jackson B., reseña de Google (traducida del inglés)</figcaption>
-      </figure>
-      <figure class="card review">
-        <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
-        <blockquote>“Me ayudó mucho y me respondió todas las preguntas. Los cables quedaron bien organizados, las piezas fueron exactamente las que pedí y nunca me presionó con upgrades que no necesitaba.”</blockquote>
-        <figcaption>— Alberto G., reseña de Google (traducida del inglés)</figcaption>
-        <a href="/es/portfolio.html#midnight" class="link">Ver esta PC</a>
-      </figure>
-      <figure class="card review">
-        <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
-        <blockquote>“Desde la cita hasta la PC terminada, todo fue facilísimo. Vic fue honesto y claro en todo momento, y eso ayuda muchísimo a alguien como yo que no sabe mucho de computadoras.”</blockquote>
-        <figcaption>— Sophia H., reseña de Google (traducida del inglés)</figcaption>
-        <a href="/es/portfolio.html#tidal" class="link">Ver esta PC</a>
-      </figure>
-    </div>
-    <p class="more"><a href="/es/about.html#reviews" class="link">Leer todas las reseñas</a></p>
-  </div>
-</section>
-
 <section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2>PCs que he armado para mis clientes</h2>
-      <p class="lede">Cables organizados, probada antes de salir y con las luces como tú las quieras. A una PC económica le pongo el mismo cuidado.</p>
-    </div>
-    <div class="gallery trio">
-      <a class="shot" href="/es/portfolio.html#tidal">
-        <img src="/assets/img/portfolio/tidal-600.webp" srcset="/assets/img/portfolio/tidal-600.webp 600w, /assets/img/portfolio/tidal.webp 900w" sizes="(max-width: 860px) 100vw, 860px" alt="PC blanca y negra con luces verde azulado, apodada Tidal" width="900" height="1200" loading="lazy" decoding="async">
-        <span class="shot-info"><strong>Tidal</strong> <span>Blanca y negra, detalles en verde azulado</span></span>
-      </a>
-      <a class="shot" href="/es/portfolio.html#midnight">
-        <img src="/assets/img/portfolio/midnight-600.webp" srcset="/assets/img/portfolio/midnight-600.webp 600w, /assets/img/portfolio/midnight.webp 853w" sizes="(max-width: 860px) 50vw, 420px" alt="Torre negra con luz azul intensa, apodada Midnight" width="853" height="1844" loading="lazy" decoding="async">
-        <span class="shot-info"><strong>Midnight</strong> <span>Torre negra, luz azul intensa</span></span>
-      </a>
-      <a class="shot" href="/es/portfolio.html#rayo">
-        <img src="/assets/img/portfolio/rayo-600.webp" srcset="/assets/img/portfolio/rayo-600.webp 600w, /assets/img/portfolio/rayo.webp 900w" sizes="(max-width: 860px) 50vw, 420px" alt="PC ATX rosada y morada con figura personalizada, apodada Rayo" width="900" height="1200" loading="lazy" decoding="async">
-        <span class="shot-info"><strong>Rayo</strong> <span>ATX rosada y morada, edición McQueen</span></span>
-      </a>
-    </div>
-    <div class="actions">
-      <a href="/es/portfolio.html" class="btn btn-secondary">Ver todas las PCs</a>
-      <a href="/es/custom-gaming-pc-tampa.html" class="btn btn-secondary">Cómo armo una PC</a>
-    </div>
-  </div>
-</section>
-
-<section class="section band">
-  <div class="container split top">
-    <h2>Cómo funciona</h2>
-    <ol class="steps">
-      <li><h3>Hablamos</h3><p class="muted">Escoge un horario para una llamada de 15 minutos y cuéntame qué está pasando. Por texto también sirve.</p></li>
-      <li><h3>Apruebas el precio</h3><p class="muted">Voy a donde estás o me la traes. Busco el problema, te digo cuánto cuesta y espero a que me digas que sí.</p></li>
-      <li><h3>La arreglo y la pruebo</h3><p class="muted">Mientras trabajo, puedes ver el estado online. Pagas cuando está lista, y la mano de obra tiene 30 días de garantía.</p></li>
-    </ol>
-  </div>
-</section>
-<section class="section-tight">
-  <div class="container">
-    <div class="card cta">
-      <h2>¿Tu PC necesita un cariñito?</h2>
-      <p class="lede">Reserva una llamada, o mándame un texto con lo que le pasa y te digo lo que pienso.</p>
+  <div class="container letter">
+    <h2>Así funciona</h2>
+    <div>
+      <p>Mándame un texto, o escoge una hora para una llamada de 15 minutos, y cuéntame qué pasa.</p>
+      <p>Voy a donde estás o me la traes. Busco el problema, te digo cuánto cuesta y espero a que me digas que sí.</p>
+      <p>Puedes ver el estado en línea mientras trabajo. Pagas cuando está lista y probada, y la mano de obra tiene 30 días de garantía.</p>
+      <p>Trabajé en una tienda de PCs a la medida y en Geek Squad. Aquí tratas conmigo de principio a fin, en español o en inglés.</p>
+      <p class="signed" data-no-i18n>Vic</p>
       <div class="actions">
         <a href="/es/book.html" class="btn btn-primary">Reserva una llamada</a>
         <a href="sms:+18134443599" class="btn btn-secondary">Texto al (813) 444-3599</a>

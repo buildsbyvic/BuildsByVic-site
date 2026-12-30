@@ -131,26 +131,25 @@
 <!-- /shared:header -->
 <main id="main">
 <section class="hero">
-  <div class="container split">
-    <div>
-      <h1>PC repair and custom gaming PCs in Tampa</h1>
-      <p class="lede">I'm Vic. I fix, upgrade, and build PCs all over Tampa Bay. You get the price before I start, and nothing happens until you say yes.</p>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>I'm Vic. I fix and build PCs in Tampa.</h1>
+      <p class="lede">You get the price before I start, and nothing happens until you say yes. That's my own PC, by the way.</p>
       <div class="actions">
         <a href="/book.html" class="btn btn-primary">Book a call</a>
-        <a href="/services.html" class="btn btn-secondary">See prices</a>
+        <a href="sms:+18134443599" class="link">or text me at (813) 444-3599</a>
       </div>
     </div>
-    <div class="hero-img">
-      <img src="/assets/img/hero-build-640.webp" srcset="/assets/img/hero-build-640.webp 640w, /assets/img/hero-build-828.webp 828w, /assets/img/hero-build.webp 1086w" sizes="(max-width: 860px) calc(100vw - 48px), 600px" alt="Custom BuildsByVic gaming PC with blue RGB lighting" width="1086" height="1448" fetchpriority="high">
+    <div class="rig">
+      <img src="/assets/img/hero-pc-760.webp" srcset="/assets/img/hero-pc-480.webp 480w, /assets/img/hero-pc-760.webp 760w, /assets/img/hero-pc-1086.webp 1086w" sizes="(max-width: 860px) min(calc(100vw - 48px), 460px), 600px" alt="Vic's white gaming PC with blue lighting and the BuildsByVic logo on its screen" width="1086" height="1286" fetchpriority="high">
+      <svg class="leads side" viewBox="0 0 1086 1286" aria-hidden="true"><path pathLength="1" d="M215 470H110L30 390H-70"/><path pathLength="1" d="M135 740H40L-10 790H-70"/><path pathLength="1" d="M645 1010L475 1180H-70"/><circle cx="215" cy="470" r="9"/><circle cx="135" cy="740" r="9"/><circle cx="645" cy="1010" r="9"/></svg>
+      <svg class="leads under" viewBox="0 0 1086 1286" aria-hidden="true"><path pathLength="1" d="M215 470H110L16 564V1510L46 1540H76"/><path pathLength="1" d="M135 740L60 815V1320L90 1350H120"/><path pathLength="1" d="M695 1050V1490L745 1540H775"/><circle cx="215" cy="470" r="12"/><circle cx="135" cy="740" r="12"/><circle cx="695" cy="1050" r="12"/></svg>
+      <ul class="rig-notes">
+        <li><strong data-no-i18n>Ryzen 7 9800X3D</strong> <span>behind the screen</span></li>
+        <li><strong data-no-i18n>RTX 4070 Ti Super</strong> <span>does the heavy lifting</span></li>
+        <li><strong>Tiny bike</strong> <span>adds 0 FPS</span></li>
+      </ul>
     </div>
-  </div>
-  <div class="container" style="margin-top:44px">
-    <ul class="facts">
-      <li><strong>Listed prices</strong> <span>Flat labor rates, no surprise fees</span></li>
-      <li><strong>30-day labor warranty</strong> <span>Same problem comes back, I fix it</span></li>
-      <li><strong>I come to you</strong> <span>Or drop it off, by appointment</span></li>
-      <li><strong>Geek Squad background</strong> <span>English &amp; Español</span></li>
-    </ul>
   </div>
 </section>
 
@@ -158,73 +157,73 @@
   <div class="container">
     <div class="section-head">
       <h2>What's your PC doing?</h2>
-      <p class="lede">Pick the closest match to see what I'd do and what it costs.</p>
+      <p class="lede">Pick the closest one and I'll write you a ticket.</p>
     </div>
     <div class="picker">
       <div class="picker-list" role="tablist" aria-label="PC problems" hidden>
-        <button type="button" role="tab" id="t-on" aria-controls="p-on" aria-selected="false">Won't turn on</button>
-        <button type="button" role="tab" id="t-crash" aria-controls="p-crash" aria-selected="false">Crashes or blue screens</button>
-        <button type="button" role="tab" id="t-slow" aria-controls="p-slow" aria-selected="false">Slow all the time</button>
-        <button type="button" role="tab" id="t-hot" aria-controls="p-hot" aria-selected="false">Hot or loud</button>
-        <button type="button" role="tab" id="t-virus" aria-controls="p-virus" aria-selected="false">Pop-ups or a virus</button>
-        <button type="button" role="tab" id="t-fps" aria-controls="p-fps" aria-selected="false">Low FPS in games</button>
-        <button type="button" role="tab" id="t-files" aria-controls="p-files" aria-selected="false">Files to move or save</button>
-        <button type="button" role="tab" id="t-new" aria-controls="p-new" aria-selected="false">I want a new PC</button>
+        <button type="button" role="tab" id="t-on" aria-controls="p-on" aria-selected="false">“It won't turn on.”</button>
+        <button type="button" role="tab" id="t-crash" aria-controls="p-crash" aria-selected="false">“It keeps crashing.”</button>
+        <button type="button" role="tab" id="t-slow" aria-controls="p-slow" aria-selected="false">“It's slow all the time.”</button>
+        <button type="button" role="tab" id="t-hot" aria-controls="p-hot" aria-selected="false">“It's hot and loud.”</button>
+        <button type="button" role="tab" id="t-virus" aria-controls="p-virus" aria-selected="false">“I think it has a virus.”</button>
+        <button type="button" role="tab" id="t-fps" aria-controls="p-fps" aria-selected="false">“My games run badly.”</button>
+        <button type="button" role="tab" id="t-files" aria-controls="p-files" aria-selected="false">“I need my files moved.”</button>
+        <button type="button" role="tab" id="t-new" aria-controls="p-new" aria-selected="false">“I want a new PC.”</button>
       </div>
       <div>
-        <div class="card picker-panel" role="tabpanel" id="p-on" aria-labelledby="t-on">
-          <h3>It won't turn on</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-on" aria-labelledby="t-on">
+          <h3>PC diagnostic</h3>
           <p class="muted">I test the power supply, motherboard, memory, and connections one at a time until I find what failed. Then you get a clear explanation and a price for the fix.</p>
-          <span class="price">$40</span>
+          <p class="t-total"><span>Labor</span> <strong>$40</strong></p>
           <p class="hint">PC diagnostic, 30 to 45 minutes. The $40 comes off your bill if you go ahead with the repair.</p>
           <div class="actions"><a href="/book.html?service=diagnostic" class="btn btn-primary">Book a call about this</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-crash" aria-labelledby="t-crash">
-          <h3>It crashes, freezes, or blue-screens</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-crash" aria-labelledby="t-crash">
+          <h3>PC diagnostic</h3>
           <p class="muted">Crashes can come from memory, heat, drivers, a failing drive, or Windows itself. I track down which one before anyone spends money on parts.</p>
-          <span class="price">$40</span>
+          <p class="t-total"><span>Labor</span> <strong>$40</strong></p>
           <p class="hint">PC diagnostic, 30 to 45 minutes. The $40 comes off your bill if you go ahead with the repair.</p>
           <div class="actions"><a href="/book.html?service=diagnostic" class="btn btn-primary">Book a call about this</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-slow" aria-labelledby="t-slow">
-          <h3>It's slow all the time</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-slow" aria-labelledby="t-slow">
+          <h3>SSD or a clean Windows install</h3>
           <p class="muted">If Windows is on an old hard drive, moving to an SSD is often the biggest jump you can get. If the drive is fine, a clean Windows install usually does it.</p>
-          <span class="price">$55 to $95</span>
+          <p class="t-total"><span>Labor</span> <strong>$55 to $95</strong></p>
           <p class="hint">SSD install is $55, or $95 with your files moved over. A Windows reinstall is $95.</p>
           <div class="actions"><a href="/book.html?service=drive" class="btn btn-primary">Book a call about this</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-hot" aria-labelledby="t-hot">
-          <h3>It's running hot or loud</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-hot" aria-labelledby="t-hot">
+          <h3>Dust cleaning and thermal paste</h3>
           <p class="muted">I clean out the dust and replace the thermal paste on your processor, which brings temperatures and fan noise back down.</p>
-          <span class="price">$55</span>
+          <p class="t-total"><span>Labor</span> <strong>$55</strong></p>
           <p class="hint">Dust cleaning and thermal paste, about 45 minutes. Add $20 for the graphics card.</p>
           <div class="actions"><a href="/book.html?service=cleaning" class="btn btn-primary">Book a call about this</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-virus" aria-labelledby="t-virus">
-          <h3>You have pop-ups or a virus</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-virus" aria-labelledby="t-virus">
+          <h3>Virus and malware removal</h3>
           <p class="muted">I remove malware, adware, and the junk that came with it, then check that nothing is left behind.</p>
-          <span class="price">$100</span>
+          <p class="t-total"><span>Labor</span> <strong>$100</strong></p>
           <p class="hint">Virus and malware removal, about an hour.</p>
           <div class="actions"><a href="/book.html?service=virus" class="btn btn-primary">Book a call about this</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-fps" aria-labelledby="t-fps">
-          <h3>Games don't run the way they should</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-fps" aria-labelledby="t-fps">
+          <h3>RAM or graphics card install</h3>
           <p class="muted">Tell me your specs and what you play. I look for what is holding the PC back and tell you which part is worth buying, if any. Then I install it and test it.</p>
-          <span class="price">$45</span>
+          <p class="t-total"><span>Labor</span> <strong>$45</strong></p>
           <p class="hint">RAM or graphics card install, about 30 minutes.</p>
           <div class="actions"><a href="/book.html?service=ram-gpu" class="btn btn-primary">Book a call about this</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-files" aria-labelledby="t-files">
-          <h3>You need files moved or backed up</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-files" aria-labelledby="t-files">
+          <h3>Data backup or transfer</h3>
           <p class="muted">I move your files, photos, and settings to a new drive, a new PC, or an external backup.</p>
-          <span class="price">$75</span>
+          <p class="t-total"><span>Labor</span> <strong>$75</strong></p>
           <p class="hint">Data backup or transfer, 30 to 60 minutes. It drops to $40 if I'm already doing another repair.</p>
           <div class="actions"><a href="/book.html?service=data" class="btn btn-primary">Book a call about this</a></div>
         </div>
-        <div class="card picker-panel" role="tabpanel" id="p-new" aria-labelledby="t-new">
-          <h3>You want a new PC</h3>
+        <div class="paper picker-panel" role="tabpanel" id="p-new" aria-labelledby="t-new">
+          <h3>Custom PC build</h3>
           <p class="muted">Tell me your budget and what you play or work on. I pick the parts with you, you order them, and I put it all together and test it.</p>
-          <span class="price">$250</span>
+          <p class="t-total"><span>Labor</span> <strong>$250</strong></p>
           <p class="hint">Flat labor price for a full custom build. Planning it with me first is free.</p>
           <div class="actions"><a href="/book.html#custom-build" class="btn btn-primary">Book a call about this</a></div>
         </div>
@@ -235,6 +234,30 @@
 </section>
 
 <section class="section">
+  <div class="container words">
+    <figure class="said">
+      <blockquote data-i18n="review-jackson">“Finished quickly and efficiently, and let me take part in the build process — made it feel like <em>my</em> PC. High-quality parts only, no shortcuts. Had it a year and a half, no problems so far.”</blockquote>
+      <figcaption>— Jackson B., Google review</figcaption>
+    </figure>
+    <div class="owned">
+      <a class="print" href="/portfolio.html#midnight"><img src="/assets/img/portfolio/midnight-600.webp" srcset="/assets/img/portfolio/midnight-600.webp 600w, /assets/img/portfolio/midnight.webp 853w" sizes="(max-width: 860px) 80vw, 420px" alt="Black tower build with deep blue glow, nicknamed Midnight" width="853" height="1844" loading="lazy" decoding="async"><span class="cap">Midnight</span></a>
+      <figure>
+        <blockquote>“Helpful and answered every question. Cable management was clean, parts matched exactly what I ordered, and they never pushed unnecessary upgrades on me.”</blockquote>
+        <figcaption>— Alberto G., Google review</figcaption>
+      </figure>
+    </div>
+    <div class="owned flip">
+      <a class="print" href="/portfolio.html#tidal"><img src="/assets/img/portfolio/tidal-600.webp" srcset="/assets/img/portfolio/tidal-600.webp 600w, /assets/img/portfolio/tidal.webp 900w" sizes="(max-width: 860px) 80vw, 420px" alt="White and black build with teal accent lighting, nicknamed Tidal" width="900" height="1200" loading="lazy" decoding="async"><span class="cap">Tidal</span></a>
+      <figure>
+        <blockquote>“Every step from booking to the final build was a breeze. Vic was honest and straightforward the whole way — especially helpful for someone like me who doesn’t know much about computers.”</blockquote>
+        <figcaption>— Sophia H., Google review</figcaption>
+      </figure>
+    </div>
+    <p class="more two"><a href="/portfolio.html" class="link">See all the builds</a> <a href="/about.html#reviews" class="link">Read all the reviews</a> <a href="/custom-gaming-pc-tampa.html" class="link">How a custom build works</a></p>
+  </div>
+</section>
+
+<section class="section band">
   <div class="container">
     <div class="section-head">
       <h2>What I do differently</h2>
@@ -248,76 +271,15 @@
   </div>
 </section>
 
-<section class="section band">
-  <div class="container">
-    <div class="section-head">
-      <h2>What clients say</h2>
-    </div>
-    <div class="reviews">
-      <figure class="card review">
-        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote data-i18n="review-jackson">“Finished quickly and efficiently, and let me take part in the build process — made it feel like <em>my</em> PC. High-quality parts only, no shortcuts. Had it a year and a half, no problems so far.”</blockquote>
-        <figcaption>— Jackson B., Google review</figcaption>
-      </figure>
-      <figure class="card review">
-        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>“Helpful and answered every question. Cable management was clean, parts matched exactly what I ordered, and they never pushed unnecessary upgrades on me.”</blockquote>
-        <figcaption>— Alberto G., Google review</figcaption>
-        <a href="/portfolio.html#midnight" class="link">See this build</a>
-      </figure>
-      <figure class="card review">
-        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>“Every step from booking to the final build was a breeze. Vic was honest and straightforward the whole way — especially helpful for someone like me who doesn’t know much about computers.”</blockquote>
-        <figcaption>— Sophia H., Google review</figcaption>
-        <a href="/portfolio.html#tidal" class="link">See this build</a>
-      </figure>
-    </div>
-    <p class="more"><a href="/about.html#reviews" class="link">Read all the reviews</a></p>
-  </div>
-</section>
-
 <section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2>Builds I've done for clients</h2>
-      <p class="lede">Clean cables, tested before it leaves, and RGB set the way you want it. The same care goes into a budget PC.</p>
-    </div>
-    <div class="gallery trio">
-      <a class="shot" href="/portfolio.html#tidal">
-        <img src="/assets/img/portfolio/tidal-600.webp" srcset="/assets/img/portfolio/tidal-600.webp 600w, /assets/img/portfolio/tidal.webp 900w" sizes="(max-width: 860px) 100vw, 860px" alt="White and black build with teal accent lighting, nicknamed Tidal" width="900" height="1200" loading="lazy" decoding="async">
-        <span class="shot-info"><strong>Tidal</strong> <span>White/black, teal accents</span></span>
-      </a>
-      <a class="shot" href="/portfolio.html#midnight">
-        <img src="/assets/img/portfolio/midnight-600.webp" srcset="/assets/img/portfolio/midnight-600.webp 600w, /assets/img/portfolio/midnight.webp 853w" sizes="(max-width: 860px) 50vw, 420px" alt="Black tower build with deep blue glow, nicknamed Midnight" width="853" height="1844" loading="lazy" decoding="async">
-        <span class="shot-info"><strong>Midnight</strong> <span>Black tower, deep blue glow</span></span>
-      </a>
-      <a class="shot" href="/portfolio.html#rayo">
-        <img src="/assets/img/portfolio/rayo-600.webp" srcset="/assets/img/portfolio/rayo-600.webp 600w, /assets/img/portfolio/rayo.webp 900w" sizes="(max-width: 860px) 50vw, 420px" alt="Pink and purple ATX build with custom figurine, nicknamed Rayo" width="900" height="1200" loading="lazy" decoding="async">
-        <span class="shot-info"><strong>Rayo</strong> <span>Pink &amp; purple ATX, McQueen edition</span></span>
-      </a>
-    </div>
-    <div class="actions">
-      <a href="/portfolio.html" class="btn btn-secondary">See all the builds</a>
-      <a href="/custom-gaming-pc-tampa.html" class="btn btn-secondary">How a custom build works</a>
-    </div>
-  </div>
-</section>
-
-<section class="section band">
-  <div class="container split top">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><h3>We talk</h3><p class="muted">Pick a time for a 15-minute call and tell me what's going on. Texting works too.</p></li>
-      <li><h3>You approve the price</h3><p class="muted">I come to you or you drop it off. I find the problem, tell you what it costs, and wait for your OK.</p></li>
-      <li><h3>I fix it and test it</h3><p class="muted">You can check the status online while I work. You pay when it's done, and labor is covered for 30 days.</p></li>
-    </ol>
-  </div>
-</section>
-<section class="section-tight">
-  <div class="container">
-    <div class="card cta">
-      <h2>Got a PC that needs some love?</h2>
-      <p class="lede">Book a call, or text me what it's doing and I'll tell you what I think.</p>
+  <div class="container letter">
+    <h2>Here's how it goes</h2>
+    <div>
+      <p>Text me, or pick a time for a 15-minute call, and tell me what's going on.</p>
+      <p>I come to you or you drop it off. I find the problem, tell you what it costs, and wait for your OK.</p>
+      <p>You can check the status online while I work. You pay when it's done and tested, and labor is covered for 30 days.</p>
+      <p>I've worked at a custom PC shop and at Geek Squad. Here, you deal with me the whole way, in English or Spanish.</p>
+      <p class="signed" data-no-i18n>Vic</p>
       <div class="actions">
         <a href="/book.html" class="btn btn-primary">Book a call</a>
         <a href="sms:+18134443599" class="btn btn-secondary">Text (813) 444-3599</a>

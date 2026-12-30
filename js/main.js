@@ -103,7 +103,7 @@
       });
     }, { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
     var pile = window.matchMedia('(min-width: 861px)').matches;
-    document.querySelectorAll('.section-head, main .card, .shot, .steps li, .ways li, .versus li, .facts li, .group > h2, .faq h2, .story .print').forEach(function (el) {
+    document.querySelectorAll('.section-head, main .card, .shot, .said, .owned, .steps li, .ways li, .versus li, .facts li, .group > h2, .faq h2, .story .print').forEach(function (el) {
       if (el.closest('.picker, form, [role="tabpanel"], .tab-panel') || (pile && el.matches('.print'))) return;
       if (el.getBoundingClientRect().top < window.innerHeight) return;
       var peers = Array.prototype.filter.call(el.parentElement.children, function (x) { return x.tagName === el.tagName; });
@@ -116,7 +116,7 @@
   // Edge light follows the mouse on cards and photos
   if (window.matchMedia('(hover: hover)').matches) {
     document.addEventListener('pointermove', function (e) {
-      var el = e.target.closest && e.target.closest('.card, .shot, .picker-list button');
+      var el = e.target.closest && e.target.closest('.card, .shot');
       if (!el) return;
       var box = el.getBoundingClientRect();
       el.style.setProperty('--mx', (e.clientX - box.left) / box.width * 100 + '%');
